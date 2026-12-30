@@ -1051,20 +1051,20 @@ function apiSearch(q, mode){
 var SEARCH_HINTS = {
   first:'First letter of each word — <b>ਜ ਸ ਮ</b> or <b>j s m</b>.',
   full:'A full word — <b>ਮਨੁ</b> or <b>mann jeetai</b>.',
-  ang:'Ang number, <b>1</b> to <b>1430</b> — e.g. <b>696</b>.'
+  ang:'Ang number, <b>1</b> to <b>1430</b> — e.g. <b>462</b>.'
 };
 var SEARCH_EXAMPLES = {
   first:'<button class="example-chip" data-example="ਜ ਸ ਮ" data-example-mode="first"><span class="gurmukhi">ਜ ਸ ਮ</span></button>'
       + '<button class="example-chip" data-example="g m s s h n" data-example-mode="first">g m s s h n</button>',
   full:'<button class="example-chip" data-example="ਮਨੁ" data-example-mode="full"><span class="gurmukhi">ਮਨੁ</span></button>'
       + '<button class="example-chip" data-example="mann jeetai" data-example-mode="full">mann jeetai</button>',
-  ang:'<button class="example-chip" data-example="696" data-example-mode="ang">Ang 696</button>'
+  ang:'<button class="example-chip" data-example="462" data-example-mode="ang">Ang 462</button>'
       + '<button class="example-chip" data-example="1" data-example-mode="ang">Ang 1</button>'
 };
 var SEARCH_PLACEHOLDERS = {
   first:"First letters — e.g. ਜ ਸ ਮ or j s m",
   full:"Full word — e.g. ਮਨੁ or mann jeetai",
-  ang:"Ang number — e.g. 696"
+  ang:"Ang number — e.g. 462"
 };
 function setSearchMode(input, mode){
   input.setAttribute("data-mode", mode);
@@ -1114,7 +1114,7 @@ function runSearch(input){
   }
   if(mode === "ang"){
     resultsEl.innerHTML = "";
-    statusEl.textContent = "Type an Ang number from 1 to 1430 — for example 696.";
+    statusEl.textContent = "Type an Ang number from 1 to 1430 — for example 462.";
     return;
   }
   var names = nameMatches(q);
