@@ -8,8 +8,13 @@
 <title>Gurbani Web App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600&family=Baloo+Paaji+2:wght@500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{
+  font-family:"IkOnkar";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(https://fonts.gstatic.com/s/baloopaaji2/v29/i7dMIFFzbz-QHZUdV9_UGWZuUHaaHi6WZ3S_Yg.woff2) format("woff2");
+  unicode-range:U+0A74;
+}
 :root{
   color-scheme:light dark;
   --bg:#f7efdb; --bg2:#f1e3c4; --surface:#fffaf0; --surface2:#fdf3dd;
@@ -30,7 +35,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0; color:var(--ink);
-  font-family:"Karla","Noto Sans Gurmukhi",system-ui,sans-serif;
+  font-family:"IkOnkar","Karla","Noto Sans Gurmukhi",system-ui,sans-serif;
   background:
     radial-gradient(900px 480px at 50% -120px, var(--bg2), transparent 70%),
     var(--bg);
@@ -39,7 +44,7 @@ body{
 }
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
 a{color:inherit}
-.gurmukhi{font-family:"Noto Serif Gurmukhi",serif}
+.gurmukhi{font-family:"IkOnkar","Noto Serif Gurmukhi",serif}
 .wrap{max-width:880px;margin:0 auto;padding:20px 18px 8px}
 @media(min-width:720px){.wrap{padding:34px 28px 12px}}
 
@@ -53,23 +58,23 @@ a{color:inherit}
 }
 
 .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--gold)}
-.date-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.date-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .date-line .today{color:var(--muted);font-size:14.5px;font-weight:600}
 
 /* hero */
 .hero{
-  position:relative;text-align:center;padding:44px 22px 34px;
+  position:relative;text-align:center;padding:26px 22px 34px;
   background:linear-gradient(180deg,var(--surface),var(--surface2));
   border:1px solid var(--line);border-radius:190px 190px 22px 22px;
   box-shadow:var(--shadow);
 }
 .hero::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold-soft);border-radius:180px 180px 16px 16px;opacity:.55;pointer-events:none}
-.ik-onkar{font-family:"Noto Serif Gurmukhi",serif;font-size:64px;line-height:1;color:var(--gold);margin:2px 0 6px}
+.ik-onkar{font-family:"IkOnkar","Baloo Paaji 2","Noto Sans Gurmukhi",sans-serif;font-weight:600;font-size:64px;line-height:1.5;color:var(--gold);margin:0;padding-bottom:.14em;overflow:visible;height:auto}
 .hero h1{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(26px,6vw,38px);margin:4px 0 2px;color:var(--maroon)}
 @media (prefers-color-scheme:dark){.hero h1{color:var(--ink)}}
 .hero .gurmukhi-sub{font-size:19px;color:var(--gold);font-weight:600}
-.mool{margin:22px auto 0;max-width:620px}
-.mool .g-line{font-family:"Noto Serif Gurmukhi",serif;font-size:clamp(21px,5.4vw,27px);line-height:1.75;font-weight:600}
+.mool{margin:10px auto 0;max-width:620px}
+.mool .g-line{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:clamp(21px,5.4vw,27px);line-height:1.75;font-weight:600}
 .mool .t-line{margin-top:14px;font-size:16.5px;line-height:1.65;color:var(--muted);font-style:italic}
 .mool .m-line{margin-top:10px;font-size:16.5px;line-height:1.7}
 .divider{display:flex;align-items:center;gap:12px;margin:24px auto 0;max-width:340px;color:var(--gold)}
@@ -97,8 +102,8 @@ a{color:inherit}
 .m-step p b{color:#fff3d9}
 .thieves{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .thief{border:1px solid rgba(217,185,106,.55);border-radius:999px;padding:6px 13px;font-size:14px;color:#e8d3a8}
-.thief b{font-family:"Noto Serif Gurmukhi",serif;color:#fff3d9;font-weight:600}
-.ik-logo{display:inline-block;color:var(--gold);font-family:"Noto Serif Gurmukhi",serif;font-size:42px;line-height:1}
+.thief b{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;color:#fff3d9;font-weight:600}
+.ik-logo{display:inline-block;color:var(--gold);font-family:"IkOnkar","Baloo Paaji 2","Noto Sans Gurmukhi",sans-serif;font-weight:600;font-size:40px;line-height:1.5;padding-bottom:.14em;overflow:visible;height:auto}
 @media (prefers-color-scheme:dark){.ik-logo{color:var(--gold-soft)}}
 
 /* cards / lists */
@@ -113,7 +118,7 @@ a{color:inherit}
   transition:transform .2s ease,border-color .2s ease;display:block;text-decoration:none;
 }
 .card:hover{transform:translateY(-2px);border-color:var(--gold-soft)}
-.card .g-name{font-family:"Noto Serif Gurmukhi",serif;font-size:23px;font-weight:600;color:var(--maroon);line-height:1.4}
+.card .g-name{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:23px;font-weight:600;color:var(--maroon);line-height:1.4}
 @media (prefers-color-scheme:dark){.card .g-name{color:var(--gold-soft)}}
 .card .e-name{font-family:"Marcellus",serif;font-size:19px;margin-top:2px}
 .card .meta{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:8px}
@@ -181,7 +186,7 @@ a{color:inherit}
 }
 @media (prefers-color-scheme:dark){.back-btn{color:var(--gold)}}
 .reader-titles{min-width:0}
-.reader-titles .g{font-family:"Noto Serif Gurmukhi",serif;font-size:21px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-titles .g{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:21px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reader-titles .e{font-size:13.5px;color:var(--muted);font-weight:600}
 .reader-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .chip{
@@ -199,7 +204,7 @@ a{color:inherit}
 .reader-body{max-width:820px;margin:0 auto;padding:26px 20px calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
 .verse{margin:0 0 6px}
 .verse.new-para{margin-top:26px}
-.verse .g{font-family:"Noto Serif Gurmukhi",serif;font-size:var(--reader-size);line-height:1.85;font-weight:500}
+.verse .g{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:var(--reader-size);line-height:1.85;font-weight:500}
 .verse .t{font-size:calc(var(--reader-size) * .72);line-height:1.6;color:var(--gold);font-style:italic;margin-top:1px}
 .verse .m{font-size:calc(var(--reader-size) * .72);line-height:1.65;color:var(--muted);margin-top:1px}
 .verse.head{text-align:center;margin-top:30px}
@@ -225,7 +230,7 @@ a{color:inherit}
 .result-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;width:100%}
 .result-card:hover{border-color:var(--gold-soft)}
 .result-card .r-bani{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
-.result-card .r-g{font-family:"Noto Serif Gurmukhi",serif;font-size:20px;line-height:1.7;margin-top:5px}
+.result-card .r-g{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:20px;line-height:1.7;margin-top:5px}
 .result-card .r-t{color:var(--muted);font-style:italic;font-size:15px;line-height:1.55;margin-top:3px}
 .verse.highlight{background:var(--surface2);border:1px solid var(--gold-soft);border-radius:14px;padding:12px 14px;margin-left:-14px;margin-right:-14px}
 footer{max-width:880px;margin:26px auto 0;padding:0 18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
