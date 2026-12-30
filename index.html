@@ -244,6 +244,52 @@ a{color:inherit}
 .result-card .r-g{font-family:"Noto Serif Gurmukhi",serif;font-size:20px;line-height:1.7;margin-top:5px}
 .result-card .r-t{color:var(--muted);font-style:italic;font-size:15px;line-height:1.55;margin-top:3px}
 .verse.highlight{background:var(--surface2);border:1px solid var(--gold-soft);border-radius:14px;padding:12px 14px;margin-left:-14px;margin-right:-14px}
+/* iGranth-style search */
+.search-modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.mode-chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;
+  font-weight:700;font-size:15px;min-height:46px;color:var(--muted)}
+.mode-chip .gurmukhi{font-weight:600}
+.mode-chip.on{background:var(--maroon);color:var(--on-maroon);border-color:var(--maroon)}
+.mode-chip.on .gurmukhi{color:var(--gold-soft)}
+.search-hint{color:var(--muted);font-size:15px;line-height:1.65;margin:10px 2px 0}
+.search-hint b{color:var(--ink)}
+.results-head{font-family:"Marcellus",serif;font-size:19px;margin:22px 2px 4px;color:var(--maroon)}
+@media (prefers-color-scheme:dark){.results-head{color:var(--gold-soft)}}
+.results-head .gurmukhi{color:var(--gold);font-size:17px;margin-left:6px}
+.result-card .r-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.result-card .r-meta span{border:1px solid var(--gold-soft);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.result-card .r-meta span b{color:var(--ink)}
+.result-card .r-open{margin-top:10px;font-weight:700;color:var(--maroon);font-size:14.5px}
+@media (prefers-color-scheme:dark){.result-card .r-open{color:var(--gold)}}
+.ang-card{background:linear-gradient(180deg,var(--surface),var(--surface2));border-color:var(--gold)}
+/* reader writer header + share */
+.reader-titles{flex:1}
+.reader-writer{font-size:15px;font-weight:700;color:var(--gold);line-height:1.45;margin-top:1px}
+.reader-writer .gurmukhi{font-weight:600}
+.share-btn{display:inline-flex;align-items:center;gap:7px;flex:none;font-weight:700;color:var(--on-maroon);
+  background:var(--maroon);border:1px solid var(--maroon);border-radius:999px;padding:9px 16px;min-height:42px;font-size:15px}
+.share-btn svg{width:18px;height:18px}
+.ang-nav{display:none;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ang-nav.show{display:flex}
+.ang-nav button{border:1px solid var(--gold-soft);background:var(--surface2);border-radius:999px;
+  padding:8px 15px;font-weight:700;font-size:14px;min-height:40px;color:var(--maroon)}
+@media (prefers-color-scheme:dark){.ang-nav button{color:var(--gold)}}
+/* share sheet */
+.share-sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(28,10,16,.62);padding:14px 14px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+.share-sheet.open{display:flex}
+.share-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;
+  width:100%;max-width:460px;max-height:92dvh;overflow-y:auto;box-shadow:var(--shadow);text-align:center}
+.share-card h3{font-family:"Marcellus",serif;font-weight:400;font-size:21px;margin:0 0 4px}
+.share-card p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 14px}
+.share-card img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.share-actions{display:grid;gap:10px;margin-top:16px}
+.share-actions .btn{width:100%}
+.toast{position:fixed;left:50%;bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(16px);z-index:90;background:var(--maroon);color:var(--on-maroon);
+  border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%)}
 footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color:var(--ink);font-family:"Marcellus",serif;font-size:19px;line-height:1.6;letter-spacing:.01em}
 </style>
 </head>
@@ -322,15 +368,21 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
       <div class="eyebrow">Search Gurbani · <span class="gurmukhi">ਖੋਜੋ</span></div>
       <h2>Find a line <span class="gurmukhi">ਸ਼ਬਦ ਖੋਜੋ</span></h2>
     </div>
+    <div class="search-modes" role="group" aria-label="Search type">
+      <button class="mode-chip on" data-mode="first" aria-pressed="true">First letters <span class="gurmukhi">ਪਹਿਲੇ ਅੱਖਰ</span></button>
+      <button class="mode-chip" data-mode="full" aria-pressed="false">Full word <span class="gurmukhi">ਪੂਰਾ ਸ਼ਬਦ</span></button>
+      <button class="mode-chip" data-mode="ang" aria-pressed="false">Ang <span class="gurmukhi">ਅੰਗ</span></button>
+    </div>
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input class="search-input" type="search" placeholder="Search in Gurmukhi or English — e.g. ਮਨੁ or mann" aria-label="Search Gurbani" data-results="home-search-results" data-status="home-search-status" autocomplete="off">
+      <input class="search-input" type="search" placeholder="First letters — e.g. ਜ ਸ ਮ or j s m" aria-label="Search Gurbani" data-results="home-search-results" data-status="home-search-status" data-mode="first" autocomplete="off">
     </div>
+    <p class="search-hint" data-search-hint>Type the <b>first letter of each word</b> of the line, like iGranth — <b>ਜ ਸ ਮ</b> or <b>j s m</b> finds <span class="gurmukhi">ਜੇ ਸਭਿ ਮਿਲਿ ਕੈ ਆਖਣ ਪਾਹਿ ॥</span> You can also type a Gurbani name, like <b>Sukhmani</b>.</p>
     <div class="search-examples"><span>Try:</span>
-      <button class="example-chip" data-example="ਮਨੁ">ਮਨੁ</button>
-      <button class="example-chip" data-example="mann jeetai">mann jeetai</button>
-      <button class="example-chip" data-example="dukh">dukh</button>
-      <button class="example-chip" data-example="ਸੁਖ">ਸੁਖ</button>
+      <button class="example-chip" data-example="ਜ ਸ ਮ" data-example-mode="first"><span class="gurmukhi">ਜ ਸ ਮ</span></button>
+      <button class="example-chip" data-example="g m s s h n" data-example-mode="first">g m s s h n</button>
+      <button class="example-chip" data-example="ਮਨੁ" data-example-mode="full"><span class="gurmukhi">ਮਨੁ</span> full word</button>
+      <button class="example-chip" data-example="696" data-example-mode="ang">Ang 696</button>
     </div>
     <p class="search-status" id="home-search-status"></p>
     <div class="search-results" id="home-search-results"></div>
@@ -355,7 +407,7 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
       <button class="card" data-goto="search">
         <div class="g-name">ਖੋਜ</div>
         <div class="e-name">Search Gurbani</div>
-        <p class="desc">Remember one line? Search all the Gurbani here in Gurmukhi or English and open it at that very line.</p>
+        <p class="desc">Remember one line? Search by first letters, full word or Ang — like iGranth — and open that shabad at that very line.</p>
         <div class="go">Search →</div>
       </button>
       <button class="card" data-open-bani="sukhmani">
@@ -390,21 +442,27 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
   <section class="screen" id="screen-search">
     <div class="date-line">
       <span class="ik-logo" role="img" aria-label="Ik Onkar"><svg aria-hidden="true" focusable="false"><use href="#ik-onkar-symbol"></use></svg></span>
-      <span class="today">All the Gurbani in this app</span>
+      <span class="today">Sri Guru Granth Sahib Ji · <span class="gurmukhi">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ</span></span>
     </div>
     <div class="section-head" style="margin-top:4px">
       <h2 style="font-size:32px">Search Gurbani <span class="gurmukhi">ਸ਼ਬਦ ਖੋਜੋ</span></h2>
-      <p class="note" style="margin-top:8px">Type a word or a line in Gurmukhi or in English transliteration. Tap any result to open that Gurbani at that very line.</p>
+      <p class="note" style="margin-top:8px">Search all of Sri Guru Granth Sahib Ji, like iGranth — by first letters, by full word, or by Ang. Tap any result to open that shabad at that very line.</p>
+    </div>
+    <div class="search-modes" role="group" aria-label="Search type">
+      <button class="mode-chip on" data-mode="first" aria-pressed="true">First letters <span class="gurmukhi">ਪਹਿਲੇ ਅੱਖਰ</span></button>
+      <button class="mode-chip" data-mode="full" aria-pressed="false">Full word <span class="gurmukhi">ਪੂਰਾ ਸ਼ਬਦ</span></button>
+      <button class="mode-chip" data-mode="ang" aria-pressed="false">Ang <span class="gurmukhi">ਅੰਗ</span></button>
     </div>
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input class="search-input" type="search" placeholder="Search in Gurmukhi or English — e.g. ਮਨੁ or mann" aria-label="Search Gurbani" data-results="search-results" data-status="search-status" autocomplete="off">
+      <input class="search-input" type="search" placeholder="First letters — e.g. ਜ ਸ ਮ or j s m" aria-label="Search Gurbani" data-results="search-results" data-status="search-status" data-mode="first" autocomplete="off">
     </div>
+    <p class="search-hint" data-search-hint>Type the <b>first letter of each word</b> of the line, like iGranth — <b>ਜ ਸ ਮ</b> or <b>j s m</b> finds <span class="gurmukhi">ਜੇ ਸਭਿ ਮਿਲਿ ਕੈ ਆਖਣ ਪਾਹਿ ॥</span> You can also type a Gurbani name, like <b>Sukhmani</b>.</p>
     <div class="search-examples"><span>Try:</span>
-      <button class="example-chip" data-example="ਮਨੁ">ਮਨੁ</button>
-      <button class="example-chip" data-example="mann jeetai">mann jeetai</button>
-      <button class="example-chip" data-example="dukh">dukh</button>
-      <button class="example-chip" data-example="ਸੁਖ">ਸੁਖ</button>
+      <button class="example-chip" data-example="ਜ ਸ ਮ" data-example-mode="first"><span class="gurmukhi">ਜ ਸ ਮ</span></button>
+      <button class="example-chip" data-example="g m s s h n" data-example-mode="first">g m s s h n</button>
+      <button class="example-chip" data-example="ਮਨੁ" data-example-mode="full"><span class="gurmukhi">ਮਨੁ</span> full word</button>
+      <button class="example-chip" data-example="696" data-example-mode="ang">Ang 696</button>
     </div>
     <p class="search-status" id="search-status"></p>
     <div class="search-results" id="search-results"></div>
@@ -432,6 +490,10 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
         <div class="hukam-controls">
           <button class="chip on" id="hukam-chip-translit" aria-pressed="true">Transliteration</button>
           <button class="chip on" id="hukam-chip-meaning" aria-pressed="true">English meaning</button>
+          <button class="share-btn" id="hukam-share" aria-label="Send today's Hukamnama as an image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+            Share
+          </button>
         </div>
         <div class="hukam-verses" id="hukam-verses"></div>
         <p class="hukam-source">Daily Hukamnama from Sri Darbar Sahib, Amritsar · <span class="gurmukhi">ਸ੍ਰੀ ਦਰਬਾਰ ਸਾਹਿਬ, ਅੰਮ੍ਰਿਤਸਰ</span> · text via BaniDB (Khalis Foundation). It is received fresh here every morning.</p>
@@ -482,17 +544,23 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
         <button class="back-btn" id="reader-back">← Back</button>
         <div class="reader-titles">
           <div class="g" id="reader-gurmukhi"></div>
+          <div class="reader-writer" id="reader-writer"></div>
           <div class="e" id="reader-english"></div>
         </div>
       </div>
       <div class="reader-controls">
         <button class="chip on" id="chip-translit" aria-pressed="true">Transliteration</button>
         <button class="chip on" id="chip-meaning" aria-pressed="true">English meaning</button>
+        <button class="share-btn" id="reader-share" aria-label="Send this Gurbani as an image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+          Share
+        </button>
         <div class="font-ctl" aria-label="Text size">
           <button id="font-down" aria-label="Smaller text">A−</button>
           <button id="font-up" aria-label="Larger text">A+</button>
         </div>
       </div>
+      <div class="ang-nav" id="ang-nav"></div>
     </div>
   </div>
   <div class="progress-track"><div class="progress-fill" id="reader-progress"></div></div>
@@ -500,6 +568,22 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
     <div class="reader-body" id="reader-body"></div>
   </div>
 </div>
+
+<!-- SHARE SHEET -->
+<div class="share-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-label="Share this Gurbani">
+  <div class="share-card">
+    <h3>Share this Gurbani <span class="gurmukhi" style="color:var(--gold)">ਸਾਂਝਾ ਕਰੋ</span></h3>
+    <p>This image of the page you are reading is ready to send to family and sangat.</p>
+    <img id="share-preview" alt="Image of the Gurbani page you are sharing">
+    <div class="share-actions">
+      <button class="btn" id="share-send">Share image</button>
+      <button class="btn ghost" id="share-save">Save image</button>
+      <button class="btn ghost" id="share-copy">Copy text</button>
+      <button class="btn ghost" id="share-close">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav" aria-label="Main">
@@ -552,7 +636,11 @@ document.addEventListener("click", function(e){
   var ex = e.target.closest("[data-example]");
   if(ex){
     var box = ex.closest("section").querySelector(".search-input");
-    if(box){ box.value = ex.getAttribute("data-example"); runSearch(box); box.focus(); }
+    if(box){
+      if(ex.getAttribute("data-example-mode") && typeof setSearchMode === "function")
+        setSearchMode(box, ex.getAttribute("data-example-mode"));
+      box.value = ex.getAttribute("data-example"); runSearch(box); box.focus();
+    }
   }
 });
 
@@ -578,17 +666,154 @@ var suggestedKey = (hour >= 4 && hour < 11) ? "japji"
 var suggested = BANIS.filter(function(b){return b.key===suggestedKey;})[0];
 $("#suggested-slot").innerHTML = baniCard(suggested, true);
 
-/* reader */
+/* reader — Gurbani, shabad and Ang, with writer header like iGranth */
 var reader = $("#reader"), readerBody = $("#reader-body"), readerScroll = $("#reader-scroll");
 var showTranslit = true, showMeaning = true, readerSize = 23;
+var currentReader = null, currentHighlight = -1;
 
-function renderReader(key, highlightIdx){
-  var rows = BANI_DATA[key] || [];
+var GURU_BY_MAHALLA = {
+  "1":["Sri Guru Nanak Dev Ji","ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ"],
+  "2":["Sri Guru Angad Dev Ji","ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ"],
+  "3":["Sri Guru Amar Das Ji","ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ"],
+  "4":["Sri Guru Ram Das Ji","ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ"],
+  "5":["Sri Guru Arjan Dev Ji","ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ"],
+  "9":["Sri Guru Tegh Bahadur Ji","ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ ਬਹਾਦਰ ਜੀ"],
+  "10":["Sri Guru Gobind Singh Ji","ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ"]
+};
+var BHAGAT_WRITERS = [
+  ["ਕਬੀਰ","Bhagat Kabir Ji","ਭਗਤ ਕਬੀਰ ਜੀ"],
+  ["ਰਵਿਦਾਸ","Bhagat Ravidas Ji","ਭਗਤ ਰਵਿਦਾਸ ਜੀ"],
+  ["ਨਾਮਦੇਵ","Bhagat Namdev Ji","ਭਗਤ ਨਾਮਦੇਵ ਜੀ"],
+  ["ਫਰੀਦ","Bhagat Farid Ji","ਭਗਤ ਫਰੀਦ ਜੀ"],
+  ["ਧੰਨਾ","Bhagat Dhanna Ji","ਭਗਤ ਧੰਨਾ ਜੀ"],
+  ["ਸੈਣ","Bhagat Sain Ji","ਭਗਤ ਸੈਣ ਜੀ"],
+  ["ਪੀਪਾ","Bhagat Pipa Ji","ਭਗਤ ਪੀਪਾ ਜੀ"],
+  ["ਤ੍ਰਿਲੋਚਨ","Bhagat Trilochan Ji","ਭਗਤ ਤ੍ਰਿਲੋਚਨ ਜੀ"],
+  ["ਬੇਣੀ","Bhagat Beni Ji","ਭਗਤ ਬੇਣੀ ਜੀ"],
+  ["ਜੈਦੇਵ","Bhagat Jaidev Ji","ਭਗਤ ਜੈਦੇਵ ਜੀ"],
+  ["ਸਧਨਾ","Bhagat Sadhna Ji","ਭਗਤ ਸਧਨਾ ਜੀ"],
+  ["ਭੀਖਨ","Bhagat Bhikhan Ji","ਭਗਤ ਭੀਖਨ ਜੀ"],
+  ["ਪਰਮਾਨੰਦ","Bhagat Parmanand Ji","ਭਗਤ ਪਰਮਾਨੰਦ ਜੀ"],
+  ["ਸੂਰਦਾਸ","Bhagat Surdas Ji","ਭਗਤ ਸੂਰਦਾਸ ਜੀ"],
+  ["ਰਾਮਾਨੰਦ","Bhagat Ramanand Ji","ਭਗਤ ਰਾਮਾਨੰਦ ਜੀ"]
+];
+/* writer of each Gurbani in this app, from its own headings / description */
+var WRITER_DEFAULT = {
+  japji:GURU_BY_MAHALLA["1"], jaap:GURU_BY_MAHALLA["10"],
+  savaiye:GURU_BY_MAHALLA["10"], chaupai:GURU_BY_MAHALLA["10"],
+  anand:GURU_BY_MAHALLA["3"], sukhmani:GURU_BY_MAHALLA["5"],
+  asadivar:GURU_BY_MAHALLA["1"], dukhbhanjani:GURU_BY_MAHALLA["5"],
+  shabadhazare:GURU_BY_MAHALLA["5"], shabadhazare10:GURU_BY_MAHALLA["10"],
+  barahmaha:GURU_BY_MAHALLA["5"], salokm9:GURU_BY_MAHALLA["9"],
+  lavaan:GURU_BY_MAHALLA["4"], ardas:GURU_BY_MAHALLA["10"]
+};
+function guDigitToEn(s){
+  return String(s||"").replace(/[੦-੯]/g, function(c){ return "੦੧੨੩੪੫੬੭੮੯".indexOf(c); });
+}
+/* normalise BaniDB writer names to the respectful form used in the app */
+function writerName(en){
+  if(!en) return "";
+  var map = {
+    "Guru Nanak Dev Ji":"Sri Guru Nanak Dev Ji",
+    "Guru Angad Dev Ji":"Sri Guru Angad Dev Ji",
+    "Guru Amar Daas Ji":"Sri Guru Amar Das Ji",
+    "Guru Raam Daas Ji":"Sri Guru Ram Das Ji",
+    "Guru Arjan Dev Ji":"Sri Guru Arjan Dev Ji",
+    "Guru Tegh Bahaadur Ji":"Sri Guru Tegh Bahadur Ji",
+    "Guru Gobind Singh Ji":"Sri Guru Gobind Singh Ji",
+    "Bhagat Kabeer Ji":"Bhagat Kabir Ji",
+    "Bhagat Naamdev Ji":"Bhagat Namdev Ji",
+    "Bhagat Ravidaas Ji":"Bhagat Ravidas Ji",
+    "Bhagat Fareed Ji":"Bhagat Farid Ji"
+  };
+  if(map[en]) return map[en];
+  if(/^Guru /.test(en)) return "Sri " + en;
+  return en;
+}
+function writerGuFor(en){
+  var all = Object.keys(GURU_BY_MAHALLA).map(function(k){ return GURU_BY_MAHALLA[k]; })
+    .concat(BHAGAT_WRITERS.map(function(b){ return [b[1], b[2]]; }));
+  for(var i=0;i<all.length;i++) if(all[i][0] === en) return all[i][1];
+  return "";
+}
+/* read writer / raag from a heading line of the Gurbani itself */
+function sectionFromHeading(g){
+  var text = guDigitToEn(g);
+  var m = text.match(/(?:ਮਹਲਾ|ਮਃ|ਮਹਲੁ)\s*(10|[1-9])/);
+  if(!m) m = text.match(/(?:ਪਾਤਿਸਾਹੀ|ਪਾਤਿਸ਼ਾਹੀ|ਪਾਤਸਾਹੀ)\s*(10|[1-9])/);
+  var writer = null;
+  if(m && GURU_BY_MAHALLA[m[1]]) writer = GURU_BY_MAHALLA[m[1]];
+  if(!writer){
+    for(var i=0;i<BHAGAT_WRITERS.length;i++){
+      if(g.indexOf(BHAGAT_WRITERS[i][0]) !== -1 && g.length < 60){
+        writer = [BHAGAT_WRITERS[i][1], BHAGAT_WRITERS[i][2]]; break;
+      }
+    }
+  }
+  if(!writer) return null;
+  return {writerEn:writer[0], writerGu:writer[1], heading:g.replace(/॥/g,"").trim()};
+}
+function buildSections(rows, fallback){
+  var sections = [], cur = fallback || null;
+  rows.forEach(function(r, idx){
+    var fromRow = null;
+    if(r[6]) fromRow = {writerEn:writerName(r[6]), writerGu:writerGuFor(writerName(r[6])),
+      raagEn:r[7]||"", raagGu:r[9]||"", ang:r[8]||null};
+    var fromHead = (r[4] || (r[0] && r[0].length < 70)) ? sectionFromHeading(r[0]||"") : null;
+    if(fromRow && (!cur || cur.writerEn !== fromRow.writerEn || cur.ang !== fromRow.ang)){
+      cur = fromRow; sections.push({idx:idx, info:cur});
+    } else if(fromHead && (!cur || cur.writerEn !== fromHead.writerEn || cur.heading !== fromHead.heading)){
+      cur = {writerEn:fromHead.writerEn, writerGu:fromHead.writerGu, heading:fromHead.heading,
+        raagEn:(cur && cur.raagEn) || "", raagGu:(cur && cur.raagGu) || "", ang:(cur && cur.ang) || null};
+      sections.push({idx:idx, info:cur});
+    } else if(!sections.length && cur){
+      sections.push({idx:idx, info:cur});
+    }
+  });
+  return sections;
+}
+function setReaderHeader(info){
+  if(!currentReader) return;
+  var writerEn = (info && info.writerEn) || currentReader.writerEn || "";
+  var writerGu = (info && info.writerGu) || currentReader.writerGu || writerGuFor(writerEn);
+  $("#reader-writer").innerHTML = writerEn
+    ? esc(writerEn) + (writerGu ? ' · <span class="gurmukhi">' + esc(writerGu) + '</span>' : "")
+    : "";
+  var parts = [currentReader.nameEn];
+  var raagEn = (info && info.raagEn) || currentReader.raagEn || "";
+  var raagGu = (info && info.raagGu) || currentReader.raagGu || "";
+  var ang = (info && info.ang) || currentReader.ang || null;
+  if(raagEn) parts.push(raagEn);
+  if(ang) parts.push("Ang " + ang);
+  if(!raagEn && info && info.heading && info.heading !== currentReader.titleGu) parts.push(info.heading);
+  $("#reader-english").textContent = parts.filter(Boolean).join(" · ");
+  currentReader._headerWriterEn = writerEn;
+  currentReader._headerWriterGu = writerGu;
+  currentReader._headerRaagEn = raagEn;
+  currentReader._headerRaagGu = raagGu;
+  currentReader._headerAng = ang;
+}
+function updateHeaderForScroll(){
+  if(!currentReader || !currentReader.sections || !currentReader.sections.length) return;
+  var top = readerScroll.scrollTop + 190, chosen = currentReader.sections[0];
+  for(var i=0;i<currentReader.sections.length;i++){
+    var el = readerBody.querySelector('[data-idx="' + currentReader.sections[i].idx + '"]');
+    if(el && el.offsetTop <= top) chosen = currentReader.sections[i];
+    else if(el) break;
+  }
+  if(chosen && chosen !== currentReader._section){
+    currentReader._section = chosen;
+    setReaderHeader(chosen.info);
+  }
+}
+function renderReader(){
+  if(!currentReader) return;
+  var rows = currentReader.rows || [];
   var html = "", prevPara = null;
   rows.forEach(function(r, idx){
     var g=r[0], t=r[1], m=r[2], para=r[3], head=r[4];
     var cls = "verse" + (head ? " head" : "") + (para !== prevPara && prevPara !== null && !head ? " new-para" : "")
-      + (idx === highlightIdx ? " highlight" : "");
+      + (idx === currentHighlight ? " highlight" : "");
     prevPara = para;
     html += '<div class="'+cls+'" data-idx="'+idx+'"><div class="g">'+esc(g)+'</div>';
     if(showTranslit && t) html += '<div class="t">'+esc(t)+'</div>';
@@ -600,36 +825,134 @@ function renderReader(key, highlightIdx){
         + 'Text: SGPC version via BaniDB (Khalis Foundation).</div>';
   readerBody.innerHTML = html;
 }
-var currentBani = null, currentHighlight = -1;
-function openBani(key, lineIdx){
-  var b = BANIS.filter(function(x){return x.key===key;})[0];
-  if(!b) return;
-  currentBani = key;
-  var idx = (lineIdx === null || lineIdx === undefined || lineIdx === "") ? -1 : parseInt(lineIdx, 10);
-  $("#reader-gurmukhi").textContent = b.gurmukhi;
-  $("#reader-english").textContent = b.name + " · " + b.time + " · full text";
-  currentHighlight = idx;
-  renderReader(key, idx);
+function renderAngNav(){
+  var nav = $("#ang-nav");
+  if(!currentReader){ nav.className = "ang-nav"; nav.innerHTML = ""; return; }
+  var html = "";
+  currentReader.ang = parseInt(currentReader.ang, 10) || null;
+  if(currentReader.kind === "ang" && currentReader.ang){
+    if(currentReader.ang > 1) html += '<button data-open-ang="' + (currentReader.ang - 1) + '">← Ang ' + (currentReader.ang - 1) + '</button>';
+    if(currentReader.ang < 1430) html += '<button data-open-ang="' + (currentReader.ang + 1) + '">Ang ' + (currentReader.ang + 1) + ' →</button>';
+  } else if(currentReader.ang){
+    html += '<button data-open-ang="' + currentReader.ang + '">Open full Ang ' + currentReader.ang + ' · <span class="gurmukhi">ਪੂਰਾ ਅੰਗ</span></button>';
+  }
+  nav.innerHTML = html;
+  nav.className = "ang-nav" + (html ? " show" : "");
+}
+function openReader(cfg, highlightIdx){
+  currentReader = cfg;
+  currentHighlight = (highlightIdx === null || highlightIdx === undefined) ? -1 : highlightIdx;
+  cfg.sections = buildSections(cfg.rows || [],
+    cfg.writerEn ? {writerEn:cfg.writerEn, writerGu:cfg.writerGu || writerGuFor(cfg.writerEn),
+      raagEn:cfg.raagEn || "", raagGu:cfg.raagGu || "", ang:cfg.ang || null} : null);
+  cfg._section = null;
+  $("#reader-gurmukhi").textContent = cfg.titleGu || "";
+  setReaderHeader(cfg.sections.length ? cfg.sections[0].info : null);
+  renderAngNav();
+  renderReader();
   reader.classList.add("open");
   document.body.style.overflow = "hidden";
   readerScroll.scrollTop = 0;
   $("#reader-progress").style.width = "0%";
-  if(idx >= 0){
-    var el = readerBody.querySelector('[data-idx="'+idx+'"]');
+  if(currentHighlight >= 0){
+    var el = readerBody.querySelector('[data-idx="' + currentHighlight + '"]');
     if(el) setTimeout(function(){
-      readerScroll.scrollTop = Math.max(0, el.offsetTop - 210);
+      readerScroll.scrollTop = Math.max(0, el.offsetTop - 150);
+      updateHeaderForScroll();
     }, 60);
   }
+}
+function openBani(key, lineIdx){
+  var b = BANIS.filter(function(x){return x.key===key;})[0];
+  if(!b) return;
+  var idx = (lineIdx === null || lineIdx === undefined || lineIdx === "") ? -1 : parseInt(lineIdx, 10);
+  var w = WRITER_DEFAULT[key] || null;
+  openReader({
+    kind:"bani", key:key, titleGu:b.gurmukhi, nameEn:b.name,
+    writerEn:w ? w[0] : "", writerGu:w ? w[1] : "",
+    rows:BANI_DATA[key] || []
+  }, idx);
+}
+function apiVerseRow(v, info){
+  var g = (v.verse && v.verse.unicode) || "";
+  var t = v.transliteration && (v.transliteration.english || v.transliteration.en);
+  var en = v.translation && v.translation.en;
+  var m = en && (en.bdb || en.ssk || en.ms);
+  var writer = (v.writer && v.writer.english) || (info && info.writer && info.writer.english) || "";
+  var raag = (v.raag && v.raag.english) || (info && info.raag && info.raag.english) || "";
+  var raagGu = (v.raag && v.raag.unicode) || (info && info.raag && info.raag.unicode) || "";
+  var head = (!!sectionFromHeading(g) && g.length < 70) || /^ੴ/.test(g) && g.length < 34 ? 1 : 0;
+  return [g, t || "", m || "", v.shabadId || 0, head, v.verseId,
+    writer, raag, parseInt(v.pageNo, 10) || parseInt(info && info.pageNo, 10) || null, raagGu];
+}
+function readerLoading(titleGu, nameEn, writerEn, raagEn, ang){
+  openReader({kind:"loading", titleGu:titleGu, nameEn:nameEn, writerEn:writerEn || "",
+    writerGu:writerGuFor(writerEn || ""), raagEn:raagEn || "", ang:ang || null,
+    rows:[["ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ ॥ ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਹਿ ॥","Receiving the Gurbani…","",0,1]]}, -1);
+}
+function openShabad(shabadId, verseId, meta){
+  meta = meta || {};
+  readerLoading(meta.titleGu || "ਸ਼ਬਦ", meta.sourceEn || "Sri Guru Granth Sahib Ji",
+    meta.writerEn || "", meta.raagEn || "", meta.ang || null);
+  fetch("https://api.banidb.com/v2/shabads/" + encodeURIComponent(shabadId))
+    .then(function(r){ if(!r.ok) throw new Error("bad"); return r.json(); })
+    .then(function(data){
+      var info = data.shabadInfo || {};
+      var rows = (data.verses || []).map(function(v){ return apiVerseRow(v, info); });
+      var hi = -1;
+      rows.forEach(function(r, i){ if(String(r[5]) === String(verseId)) hi = i; });
+      var firstHead = rows.filter(function(r){ return r[4]; })[0];
+      openReader({
+        kind:"shabad", shabadId:shabadId,
+        titleGu:(info.raag && info.raag.unicode) || (firstHead && firstHead[0]) || "ਸ਼ਬਦ",
+        nameEn:(info.source && info.source.english) || "Sri Guru Granth Sahib Ji",
+        writerEn:writerName(info.writer && info.writer.english),
+        raagEn:(info.raag && info.raag.english) || "",
+        raagGu:(info.raag && info.raag.unicode) || "",
+        ang:parseInt(info.pageNo, 10) || parseInt(meta.ang, 10) || null, rows:rows
+      }, hi);
+    })
+    .catch(function(){
+      openReader({kind:"error", titleGu:"ਸ਼ਬਦ", nameEn:"Sri Guru Granth Sahib Ji",
+        rows:[["ਇਹ ਸ਼ਬਦ ਹੁਣੇ ਨਹੀਂ ਮਿਲਿਆ ॥","This shabad could not be received just now. Please check your internet connection and try again.","",0,1]]}, -1);
+    });
+}
+var ANG_CACHE = {};
+function openAng(ang, verseId){
+  ang = parseInt(ang, 10);
+  if(!ang || ang < 1 || ang > 1430) return;
+  readerLoading("ਅੰਗ " + ang, "Ang " + ang + " · Sri Guru Granth Sahib Ji", "", "", ang);
+  var load = ANG_CACHE[ang] ? Promise.resolve(ANG_CACHE[ang])
+    : fetch("https://api.banidb.com/v2/angs/" + ang + "/G")
+        .then(function(r){ if(!r.ok) throw new Error("bad"); return r.json(); });
+  load.then(function(data){
+      ANG_CACHE[ang] = data;
+      var rows = (data.page || []).map(function(v){ return apiVerseRow(v, null); });
+      var hi = -1;
+      if(verseId) rows.forEach(function(r, i){ if(String(r[5]) === String(verseId)) hi = i; });
+      var firstWriter = rows.filter(function(r){ return r[6]; })[0];
+      openReader({
+        kind:"ang", titleGu:"ਅੰਗ " + ang, nameEn:"Sri Guru Granth Sahib Ji",
+        writerEn:firstWriter ? writerName(firstWriter[6]) : "",
+        raagEn:firstWriter ? firstWriter[7] : "", raagGu:firstWriter ? firstWriter[9] : "",
+        ang:ang, rows:rows
+      }, hi);
+    })
+    .catch(function(){
+      openReader({kind:"error", titleGu:"ਅੰਗ " + ang, nameEn:"Sri Guru Granth Sahib Ji", ang:ang,
+        rows:[["ਇਹ ਅੰਗ ਹੁਣੇ ਨਹੀਂ ਮਿਲਿਆ ॥","This Ang could not be received just now. Please check your internet connection and try again.","",0,1]]}, -1);
+    });
 }
 function closeReader(){
   reader.classList.remove("open");
   document.body.style.overflow = "";
 }
 $("#reader-back").addEventListener("click", closeReader);
-document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeReader(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeReader(); closeShareSheet(); } });
 readerScroll.addEventListener("scroll", function(){
   var max = readerScroll.scrollHeight - readerScroll.clientHeight;
   $("#reader-progress").style.width = (max > 0 ? (readerScroll.scrollTop/max*100) : 0) + "%";
+  updateHeaderForScroll();
 });
 function bindChip(id, get, set){
   var el = $(id);
@@ -637,9 +960,9 @@ function bindChip(id, get, set){
     set(!get());
     el.classList.toggle("on", get());
     el.setAttribute("aria-pressed", get() ? "true" : "false");
-    if(currentBani){
+    if(currentReader){
       var st = readerScroll.scrollTop;
-      renderReader(currentBani, currentHighlight);
+      renderReader();
       readerScroll.scrollTop = st;
     }
   });
@@ -653,7 +976,7 @@ function setReaderSize(px){
 $("#font-up").addEventListener("click", function(){ setReaderSize(readerSize + 2); });
 $("#font-down").addEventListener("click", function(){ setReaderSize(readerSize - 2); });
 
-/* search across all banis */
+/* search like iGranth — first letters, full word, Ang; full Sri Guru Granth Sahib Ji via BaniDB */
 function foldEn(s){
   return String(s||"").toLowerCase()
     .replace(/\(n\)/g,"n").replace(/w/g,"v")
@@ -667,57 +990,556 @@ function foldEn(s){
 function foldGu(s){
   return String(s||"").replace(/[^\u0A00-\u0A7F ]/g," ").replace(/\s+/g," ").trim();
 }
+var GU_BASE = /[\u0A05-\u0A14\u0A15-\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74]/;
+function firstLettersGu(g){
+  return foldGu(g).split(" ").map(function(w){
+    for(var i=0;i<w.length;i++) if(GU_BASE.test(w[i])) return w[i];
+    return "";
+  }).join("");
+}
+function firstLettersEn(t){
+  return String(t||"").toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/)
+    .filter(Boolean).map(function(w){ return w[0]; }).join("");
+}
 var SEARCH_INDEX = [];
 BANIS.forEach(function(b){
+  var w = WRITER_DEFAULT[b.key] || null;
+  var curWriter = w ? w[0] : "";
   (BANI_DATA[b.key]||[]).forEach(function(r, idx){
-    SEARCH_INDEX.push({bani:b, idx:idx, g:r[0], t:r[1],
-      en:foldEn(r[1]+" "+r[2]), enFlat:foldEn(r[1]).replace(/ /g,""), gu:foldGu(r[0]), guFlat:foldGu(r[0]).replace(/ /g,"")});
+    var sec = (r[4] || (r[0] && r[0].length < 70)) ? sectionFromHeading(r[0]||"") : null;
+    if(sec) curWriter = sec.writerEn;
+    SEARCH_INDEX.push({bani:b, idx:idx, g:r[0], t:r[1], writerEn:curWriter,
+      en:foldEn(r[1]+" "+r[2]), enFlat:foldEn(r[1]).replace(/ /g,""),
+      gu:foldGu(r[0]), guFlat:foldGu(r[0]).replace(/ /g,""),
+      firstGu:firstLettersGu(r[0]), firstEn:firstLettersEn(r[1])});
   });
 });
+function queryFirstLetters(q){
+  var isGu = /[\u0A00-\u0A7F]/.test(q);
+  if(isGu){
+    var tokens = foldGu(q).split(" ").filter(Boolean);
+    if(tokens.length > 1) return tokens.map(function(w){
+      for(var i=0;i<w.length;i++) if(GU_BASE.test(w[i])) return w[i];
+      return "";
+    }).join("");
+    return (tokens[0]||"").split("").filter(function(c){ return GU_BASE.test(c); }).join("");
+  }
+  var parts = q.toLowerCase().replace(/[^a-z* ]/g," ").split(/\s+/).filter(Boolean);
+  if(parts.length > 1 && parts.some(function(p){ return p.length > 1; }))
+    return parts.map(function(p){ return p[0]; }).join("");
+  return parts.join("");
+}
+function parseAngQuery(q, mode){
+  var s = guDigitToEn(q).trim().toLowerCase().replace(/^ang\s*/,"").replace(/^ਅੰਗ\s*/,"");
+  if(/^\d{1,4}$/.test(s)){
+    var n = parseInt(s, 10);
+    if(n >= 1 && n <= 1430) return n;
+  }
+  if(mode === "ang"){
+    var m = s.match(/\d{1,4}/);
+    if(m){ var n2 = parseInt(m[0], 10); if(n2 >= 1 && n2 <= 1430) return n2; }
+  }
+  return null;
+}
+function localSearch(q, mode){
+  var hits = [], isGu = /[\u0A00-\u0A7F]/.test(q);
+  if(mode === "first"){
+    var letters = queryFirstLetters(q);
+    if(letters.length < 2) return hits;
+    for(var i=0;i<SEARCH_INDEX.length && hits.length<24;i++){
+      var row = SEARCH_INDEX[i];
+      var seq = isGu ? row.firstGu : row.firstEn;
+      if(seq.indexOf(letters) !== -1) hits.push(row);
+    }
+    return hits;
+  }
+  var tokens = isGu ? foldGu(q).split(" ").filter(Boolean) : foldEn(q).split(" ").filter(Boolean);
+  if(!tokens.length) return hits;
+  var flat = tokens.join("");
+  for(var j=0;j<SEARCH_INDEX.length && hits.length<24;j++){
+    var r2 = SEARCH_INDEX[j], ok = true;
+    for(var k=0;k<tokens.length;k++){
+      var found = isGu ? (r2.gu.indexOf(tokens[k]) !== -1 || r2.guFlat.indexOf(flat) !== -1)
+                       : (r2.en.indexOf(tokens[k]) !== -1 || r2.enFlat.indexOf(flat) !== -1);
+      if(!found){ ok = false; break; }
+    }
+    if(ok) hits.push(r2);
+  }
+  return hits;
+}
+var SEARCH_CACHE = {};
+function apiSearch(q, mode){
+  var isGu = /[\u0A00-\u0A7F]/.test(q);
+  var type, query;
+  if(mode === "first"){ type = 1; query = queryFirstLetters(q); }
+  else if(isGu){ type = 2; query = q.trim(); }
+  else { type = 4; query = q.trim(); }
+  if(!query) return Promise.resolve({total:0, verses:[]});
+  var url = "https://api.banidb.com/v2/search/" + encodeURIComponent(query)
+    + "?searchtype=" + type + "&source=G&results=30&page=1";
+  return fetch(url)
+    .then(function(r){ if(!r.ok) throw new Error("bad"); return r.json(); })
+    .then(function(data){
+      return {total:(data.resultsInfo && data.resultsInfo.totalResults) || 0,
+        verses:data.verses || []};
+    });
+}
+var SEARCH_HINTS = {
+  first:'Type the <b>first letter of each word</b> of the line, like iGranth — <b>ਜ ਸ ਮ</b> or <b>j s m</b> finds <span class="gurmukhi">ਜੇ ਸਭਿ ਮਿਲਿ ਕੈ ਆਖਣ ਪਾਹਿ ॥</span> You can also type a Gurbani name, like <b>Sukhmani</b>.',
+  full:'Type a <b>full word</b> in Gurmukhi or English — <b>ਮਨੁ</b> or <b>mann jeetai</b>. Tap a line to open that shabad at that very line.',
+  ang:'Type an <b>Ang number</b> of Sri Guru Granth Sahib Ji — <b>1</b> to <b>1430</b>, like <b>696</b> — to open that Ang.'
+};
+var SEARCH_PLACEHOLDERS = {
+  first:"First letters — e.g. ਜ ਸ ਮ or j s m",
+  full:"Full word — e.g. ਮਨੁ or mann jeetai",
+  ang:"Ang number — e.g. 696"
+};
+function setSearchMode(input, mode){
+  input.setAttribute("data-mode", mode);
+  input.placeholder = SEARCH_PLACEHOLDERS[mode];
+  var section = input.closest("section");
+  if(!section) return;
+  $all(".mode-chip", section).forEach(function(chip){
+    var on = chip.getAttribute("data-mode") === mode;
+    chip.classList.toggle("on", on);
+    chip.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var hint = section.querySelector("[data-search-hint]");
+  if(hint) hint.innerHTML = SEARCH_HINTS[mode];
+}
+function nameMatches(q){
+  var fq = foldEn(q), gq = foldGu(q);
+  if(fq.length < 3 && gq.length < 3) return [];
+  return BANIS.filter(function(b){
+    return (fq && foldEn(b.name).indexOf(fq) !== -1) ||
+           (gq && foldGu(b.gurmukhi).indexOf(gq) !== -1);
+  });
+}
+function resultMetaHtml(items){
+  var spans = items.filter(Boolean).map(function(it){
+    return "<span>" + it + "</span>";
+  }).join("");
+  return spans ? '<div class="r-meta">' + spans + "</div>" : "";
+}
 function runSearch(input){
   var q = input.value.trim();
+  var mode = input.getAttribute("data-mode") || "first";
   var resultsEl = document.getElementById(input.getAttribute("data-results"));
   var statusEl = document.getElementById(input.getAttribute("data-status"));
-  if(q.length < 2){ resultsEl.innerHTML=""; statusEl.textContent=""; return; }
-  var isGu = /[\u0A00-\u0A7F]/.test(q);
-  var tokens = isGu ? foldGu(q).split(" ").filter(Boolean)
-                    : foldEn(q).split(" ").filter(Boolean);
-  if(!tokens.length){ resultsEl.innerHTML=""; statusEl.textContent=""; return; }
-  var flat = tokens.join("");
-  var hits = [];
-  for(var i=0;i<SEARCH_INDEX.length && hits.length<400;i++){
-    var row = SEARCH_INDEX[i], ok = true;
-    for(var j=0;j<tokens.length;j++){
-      var tok = tokens[j];
-      var found = isGu ? (row.gu.indexOf(tok) !== -1 || row.guFlat.indexOf(flat) !== -1)
-                       : (row.en.indexOf(tok) !== -1 || row.enFlat.indexOf(flat) !== -1);
-      if(!found){ ok=false; break; }
-    }
-    if(ok) hits.push(row);
-  }
-  if(!hits.length){
-    resultsEl.innerHTML="";
-    statusEl.textContent = "No line found for \u201C"+q+"\u201D. Try a shorter word, or the same word in Gurmukhi.";
+  var token = (input._searchToken = (input._searchToken || 0) + 1);
+  if(q.length < 2){ resultsEl.innerHTML = ""; statusEl.textContent = ""; return; }
+  var ang = parseAngQuery(q, mode);
+  if(ang){
+    statusEl.textContent = "Ang " + ang + " of Sri Guru Granth Sahib Ji — tap to open this Ang.";
+    resultsEl.innerHTML = '<button class="result-card ang-card" data-open-ang="' + ang + '">'
+      + '<div class="r-bani">Sri Guru Granth Sahib Ji · <span class="gurmukhi">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ</span></div>'
+      + '<div class="r-g">ਅੰਗ ' + ang + '</div>'
+      + '<div class="r-t">Ang ' + ang + '</div>'
+      + '<div class="r-open">Open Ang ' + ang + ' →</div></button>';
     return;
   }
-  statusEl.textContent = hits.length + (hits.length===1 ? " line found" : " lines found")
-    + (hits.length>60 ? " \u2014 showing the first 60. Add another word to narrow it down." : "")
-    + ". Tap a line to open it in Gurbani.";
-  resultsEl.innerHTML = hits.slice(0,60).map(function(h){
-    return '<button class="result-card" data-open-bani="'+h.bani.key+'" data-line="'+h.idx+'">'
-      + '<div class="r-bani">'+esc(h.bani.name)+' \u00B7 <span class="gurmukhi">'+esc(h.bani.gurmukhi)+'</span></div>'
-      + '<div class="r-g">'+esc(h.g)+'</div>'
-      + (h.t ? '<div class="r-t">'+esc(h.t)+'</div>' : '')
-      + '</button>';
-  }).join("");
+  if(mode === "ang"){
+    resultsEl.innerHTML = "";
+    statusEl.textContent = "Type an Ang number from 1 to 1430 — for example 696.";
+    return;
+  }
+  var names = nameMatches(q);
+  var local = localSearch(q, mode);
+  statusEl.textContent = "Searching Sri Guru Granth Sahib Ji…";
+  var headHtml = "";
+  if(names.length){
+    headHtml += '<div class="results-head">Gurbani in this app <span class="gurmukhi">ਗੁਰਬਾਣੀ</span></div>'
+      + names.map(function(b){
+          var w = WRITER_DEFAULT[b.key];
+          return '<button class="result-card" data-open-bani="' + b.key + '">'
+            + '<div class="r-bani">' + esc(b.time) + '</div>'
+            + '<div class="r-g">' + esc(b.gurmukhi) + '</div>'
+            + '<div class="r-t">' + esc(b.name) + '</div>'
+            + resultMetaHtml([w ? "<b>" + esc(w[0]) + "</b>" : ""])
+            + '<div class="r-open">Open ' + esc(b.name) + ' →</div></button>';
+        }).join("");
+  }
+  apiSearch(q, mode).then(function(res){
+    if(token !== input._searchToken) return;
+    var html = headHtml;
+    if(res.verses.length){
+      html += '<div class="results-head">Sri Guru Granth Sahib Ji <span class="gurmukhi">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ</span></div>'
+        + res.verses.map(function(v){
+            var id = parseInt(v.shabadId, 10) + "_" + parseInt(v.verseId, 10);
+            SEARCH_CACHE[id] = v;
+            var writer = writerName(v.writer && v.writer.english);
+            var raag = v.raag && v.raag.english;
+            var raagGu = v.raag && v.raag.unicode;
+            return '<button class="result-card" data-open-shabad="' + id + '">'
+              + '<div class="r-bani">' + esc(raag || "Shabad")
+              + (raagGu ? ' · <span class="gurmukhi">' + esc(raagGu) + '</span>' : "") + '</div>'
+              + '<div class="r-g">' + esc(v.verse && v.verse.unicode) + '</div>'
+              + '<div class="r-t">' + esc(v.transliteration && (v.transliteration.english || v.transliteration.en)) + '</div>'
+              + resultMetaHtml([
+                  parseInt(v.pageNo, 10) ? "Ang <b>" + parseInt(v.pageNo, 10) + "</b>" : "",
+                  writer ? "<b>" + esc(writer) + "</b>" : "",
+                  raag ? esc(raag) : ""
+                ])
+              + '<div class="r-open">Open this shabad →</div></button>';
+          }).join("");
+    }
+    if(local.length){
+      html += '<div class="results-head">In the Gurbani in this app <span class="gurmukhi">ਇਸ ਐਪ ਵਿਚ</span></div>'
+        + local.map(function(h){
+            return '<button class="result-card" data-open-bani="' + h.bani.key + '" data-line="' + h.idx + '">'
+              + '<div class="r-bani">' + esc(h.bani.name) + ' · <span class="gurmukhi">' + esc(h.bani.gurmukhi) + '</span></div>'
+              + '<div class="r-g">' + esc(h.g) + '</div>'
+              + (h.t ? '<div class="r-t">' + esc(h.t) + '</div>' : "")
+              + resultMetaHtml([h.writerEn ? "<b>" + esc(h.writerEn) + "</b>" : ""])
+              + '<div class="r-open">Open at this line →</div></button>';
+          }).join("");
+    }
+    resultsEl.innerHTML = html;
+    if(!res.verses.length && !local.length && !names.length){
+      statusEl.textContent = mode === "first"
+        ? "No line found for “" + q + "”. Check the first letters — for example ਜ ਸ ਮ or j s m — or try Full word search."
+        : "No line found for “" + q + "”. Try a shorter word, or the same word in Gurmukhi.";
+    } else {
+      statusEl.textContent = (res.total ? res.total + (res.total === 1 ? " line" : " lines")
+          + " in Sri Guru Granth Sahib Ji" + (res.total > res.verses.length
+            ? " — showing the first " + res.verses.length + ". Add another letter or word to narrow it down." : ".")
+        : "Tap a line to open it in Gurbani.");
+    }
+  }).catch(function(){
+    if(token !== input._searchToken) return;
+    var html = headHtml;
+    if(local.length){
+      html += '<div class="results-head">In the Gurbani in this app <span class="gurmukhi">ਇਸ ਐਪ ਵਿਚ</span></div>'
+        + local.map(function(h){
+            return '<button class="result-card" data-open-bani="' + h.bani.key + '" data-line="' + h.idx + '">'
+              + '<div class="r-bani">' + esc(h.bani.name) + ' · <span class="gurmukhi">' + esc(h.bani.gurmukhi) + '</span></div>'
+              + '<div class="r-g">' + esc(h.g) + '</div>'
+              + (h.t ? '<div class="r-t">' + esc(h.t) + '</div>' : "")
+              + resultMetaHtml([h.writerEn ? "<b>" + esc(h.writerEn) + "</b>" : ""])
+              + '<div class="r-open">Open at this line →</div></button>';
+          }).join("");
+    }
+    resultsEl.innerHTML = html;
+    statusEl.textContent = local.length
+      ? "Showing lines from the Gurbani in this app. Full Sri Guru Granth Sahib Ji search needs internet."
+      : "Search could not reach Sri Guru Granth Sahib Ji just now. Please check your internet connection and try again.";
+  });
 }
 $all(".search-input").forEach(function(input){
   var timer = null;
   input.addEventListener("input", function(){
     clearTimeout(timer);
-    timer = setTimeout(function(){ runSearch(input); }, 130);
+    timer = setTimeout(function(){ runSearch(input); }, 320);
   });
 });
+document.addEventListener("click", function(e){
+  var chip = e.target.closest(".mode-chip");
+  if(chip){
+    var section = chip.closest("section");
+    var input = section && section.querySelector(".search-input");
+    if(input){ setSearchMode(input, chip.getAttribute("data-mode")); if(input.value.trim()) runSearch(input); input.focus(); }
+    return;
+  }
+  var sh = e.target.closest("[data-open-shabad]");
+  if(sh){
+    var v = SEARCH_CACHE[sh.getAttribute("data-open-shabad")];
+    if(v) openShabad(v.shabadId, v.verseId, {
+      titleGu:(v.raag && v.raag.unicode) || "ਸ਼ਬਦ",
+      sourceEn:(v.source && v.source.english) || "Sri Guru Granth Sahib Ji",
+      writerEn:writerName(v.writer && v.writer.english),
+      raagEn:(v.raag && v.raag.english) || "", ang:parseInt(v.pageNo, 10) || null
+    });
+    return;
+  }
+  var an = e.target.closest("[data-open-ang]");
+  if(an){ openAng(an.getAttribute("data-open-ang")); }
+});
+
+/* share — a screenshot-style image card of the page being read */
+var shareState = null, toastTimer = null;
+function showToast(msg){
+  var toast = $("#toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+}
+function visibleReaderLines(){
+  var rows = currentReader.rows || [];
+  var box = readerScroll.getBoundingClientRect();
+  var picked = [];
+  $all(".verse", readerBody).forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.bottom > box.top + 8 && r.top < box.bottom - 8){
+      var idx = parseInt(el.getAttribute("data-idx"), 10);
+      if(rows[idx]) picked.push(rows[idx]);
+    }
+  });
+  if(!picked.length && currentHighlight >= 0)
+    picked = rows.slice(Math.max(0, currentHighlight - 2), currentHighlight + 5);
+  if(!picked.length) picked = rows.slice(0, 7);
+  return picked.slice(0, 7).map(function(r){
+    return {g:r[0], t:showTranslit ? r[1] : "", m:showMeaning ? r[2] : ""};
+  });
+}
+function readerShareData(){
+  if(!currentReader) return null;
+  return {
+    titleGu:currentReader.titleGu || "ਗੁਰਬਾਣੀ",
+    titleEn:currentReader.nameEn || "Gurbani",
+    writerEn:currentReader._headerWriterEn || currentReader.writerEn || "",
+    writerGu:currentReader._headerWriterGu || currentReader.writerGu || "",
+    raagEn:currentReader._headerRaagEn || currentReader.raagEn || "",
+    ang:currentReader._headerAng || currentReader.ang || null,
+    lines:visibleReaderLines()
+  };
+}
+function hukamShareData(){
+  if(typeof hukamData === "undefined" || !hukamData) return null;
+  var shabads = hukamData.shabads || [];
+  var info = (shabads[0] && shabads[0].shabadInfo) || {};
+  var lines = [];
+  shabads.forEach(function(sh){
+    (sh.verses || []).forEach(function(v){
+      var g = v.verse && v.verse.unicode;
+      if(!g || lines.length >= 7) return;
+      var en = v.translation && v.translation.en;
+      lines.push({g:g,
+        t:(typeof hukamShowTranslit === "undefined" || hukamShowTranslit)
+          ? ((v.transliteration && (v.transliteration.english || v.transliteration.en)) || "") : "",
+        m:(typeof hukamShowMeaning === "undefined" || hukamShowMeaning)
+          ? ((en && (en.bdb || en.ssk || en.ms)) || "") : ""});
+    });
+  });
+  return {
+    titleGu:"ਹੁਕਮਨਾਮਾ", titleEn:"Hukamnama · Sri Darbar Sahib, Amritsar",
+    writerEn:writerName(info.writer && info.writer.english),
+    writerGu:writerGuFor(writerName(info.writer && info.writer.english)),
+    raagEn:(info.raag && info.raag.english) || "",
+    ang:info.pageNo || null, lines:lines
+  };
+}
+function wrapText(ctx, text, maxWidth){
+  var words = String(text || "").split(/\s+/).filter(Boolean);
+  var lines = [], line = "";
+  words.forEach(function(w){
+    var test = line ? line + " " + w : w;
+    if(ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+    else line = test;
+  });
+  if(line) lines.push(line);
+  return lines;
+}
+function drawIkOnkar(ctx, cx, top, width, color){
+  var pathEl = document.querySelector("#ik-onkar-symbol path");
+  if(!pathEl || typeof Path2D === "undefined") return width * 929 / 1575;
+  var height = width * 929 / 1575;
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.setTransform(width / 1575, 0, 0, -height / 929,
+    cx - width / 2 - 30 * width / 1575, top + 903 * height / 929);
+  ctx.fill(new Path2D(pathEl.getAttribute("d")));
+  ctx.restore();
+  return height;
+}
+function drawShareCard(data){
+  var W = 1080, H = 1350;
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var bg = dark ? "#241218" : "#f7efdb";
+  var surface = dark ? "#2b171f" : "#fffaf0";
+  var ink = dark ? "#f3e6cf" : "#3d2220";
+  var muted = dark ? "#c9a98f" : "#7a5c50";
+  var maroon = dark ? "#4a1a28" : "#571c2b";
+  var gold = dark ? "#d4a94e" : "#a97c2f";
+  var goldSoft = "#d9b96a";
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = surface;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(36, 36, W - 72, H - 72, 36); else ctx.rect(36, 36, W - 72, H - 72);
+  ctx.fill();
+  ctx.strokeStyle = goldSoft; ctx.lineWidth = 2;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(56, 56, W - 112, H - 112, 28); else ctx.rect(56, 56, W - 112, H - 112);
+  ctx.stroke();
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  var y = 92;
+  y += drawIkOnkar(ctx, W / 2, y, 190, gold) + 30;
+  ctx.fillStyle = maroon;
+  if(dark) ctx.fillStyle = ink;
+  ctx.font = '600 58px "Noto Serif Gurmukhi", serif';
+  wrapText(ctx, data.titleGu, W - 220).slice(0, 2).forEach(function(line){
+    y += 66; ctx.fillText(line, W / 2, y);
+  });
+  ctx.fillStyle = muted;
+  ctx.font = '400 31px "Marcellus", serif';
+  y += 46; ctx.fillText(data.titleEn, W / 2, y);
+  if(data.writerEn){
+    ctx.fillStyle = gold;
+    ctx.font = '700 34px "Karla", "Noto Sans Gurmukhi", sans-serif';
+    y += 52;
+    ctx.fillText(data.writerEn + (data.writerGu ? " · " + data.writerGu : ""), W / 2, y);
+  }
+  var meta = [];
+  if(data.raagEn) meta.push(data.raagEn);
+  if(data.ang) meta.push("Ang " + data.ang);
+  if(meta.length){
+    ctx.fillStyle = muted;
+    ctx.font = '600 29px "Karla", sans-serif';
+    y += 44; ctx.fillText(meta.join(" · "), W / 2, y);
+  }
+  y += 34;
+  ctx.strokeStyle = goldSoft; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 170, y); ctx.lineTo(W / 2 - 24, y);
+  ctx.moveTo(W / 2 + 24, y); ctx.lineTo(W / 2 + 170, y); ctx.stroke();
+  ctx.fillStyle = gold; ctx.font = '24px "Karla", sans-serif';
+  ctx.fillText("✦", W / 2, y + 8);
+  y += 26;
+  var footerTop = H - 168;
+  var lines = data.lines.slice();
+  function measure(scale){
+    var total = 0;
+    lines.forEach(function(l){
+      ctx.font = '500 ' + Math.round(43 * scale) + 'px "Noto Serif Gurmukhi", serif';
+      total += wrapText(ctx, l.g, W - 230).length * 62 * scale + 10;
+      if(l.t){
+        ctx.font = 'italic 400 ' + Math.round(28 * scale) + 'px "Karla", sans-serif';
+        total += wrapText(ctx, l.t, W - 250).length * 38 * scale;
+      }
+      if(l.m){
+        ctx.font = '400 ' + Math.round(28 * scale) + 'px "Karla", sans-serif';
+        total += wrapText(ctx, l.m, W - 250).length * 38 * scale;
+      }
+      total += 22 * scale;
+    });
+    return total;
+  }
+  while(lines.length > 2 && y + measure(1) > footerTop) lines.pop();
+  var scale = 1;
+  while(scale > 0.62 && y + measure(scale) > footerTop) scale -= 0.06;
+  lines.forEach(function(l){
+    ctx.fillStyle = ink;
+    ctx.font = '500 ' + Math.round(43 * scale) + 'px "Noto Serif Gurmukhi", serif';
+    wrapText(ctx, l.g, W - 230).forEach(function(line){
+      y += 62 * scale; ctx.fillText(line, W / 2, y);
+    });
+    y += 10;
+    if(l.t){
+      ctx.fillStyle = gold;
+      ctx.font = 'italic 400 ' + Math.round(28 * scale) + 'px "Karla", sans-serif';
+      wrapText(ctx, l.t, W - 250).forEach(function(line){
+        y += 38 * scale; ctx.fillText(line, W / 2, y);
+      });
+    }
+    if(l.m){
+      ctx.fillStyle = muted;
+      ctx.font = '400 ' + Math.round(28 * scale) + 'px "Karla", sans-serif';
+      wrapText(ctx, l.m, W - 250).forEach(function(line){
+        y += 38 * scale; ctx.fillText(line, W / 2, y);
+      });
+    }
+    y += 22 * scale;
+  });
+  ctx.fillStyle = maroon;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(36, footerTop + 18, W - 72, 114, 30); else ctx.rect(36, footerTop + 18, W - 72, 114);
+  ctx.fill();
+  ctx.fillStyle = "#f8ecd2";
+  ctx.font = '400 34px "Marcellus", serif';
+  ctx.fillText("Bow your head and follow the real rules", W / 2, footerTop + 88);
+  return canvas;
+}
+function shareTextFor(data){
+  var parts = [data.titleGu + " · " + data.titleEn];
+  if(data.writerEn) parts.push(data.writerEn);
+  var meta = [];
+  if(data.raagEn) meta.push(data.raagEn);
+  if(data.ang) meta.push("Ang " + data.ang);
+  if(meta.length) parts.push(meta.join(" · "));
+  parts.push("");
+  data.lines.forEach(function(l){
+    parts.push(l.g);
+    if(l.t) parts.push(l.t);
+    if(l.m) parts.push(l.m);
+  });
+  parts.push("");
+  parts.push("Bow your head and follow the real rules");
+  return parts.join("\n");
+}
+function openShareSheet(data){
+  if(!data || !data.lines.length){ showToast("Open the Gurbani first, then share."); return; }
+  var fonts = (document.fonts && document.fonts.load)
+    ? Promise.all([
+        document.fonts.load('600 58px "Noto Serif Gurmukhi"'),
+        document.fonts.load('500 43px "Noto Serif Gurmukhi"'),
+        document.fonts.load('400 34px "Marcellus"'),
+        document.fonts.load('700 34px "Karla"')
+      ]).catch(function(){})
+    : Promise.resolve();
+  fonts.then(function(){
+    var canvas = drawShareCard(data);
+    canvas.toBlob(function(blob){
+      if(!blob){ showToast("The image could not be made. Please try again."); return; }
+      if(shareState && shareState.url) URL.revokeObjectURL(shareState.url);
+      shareState = {data:data, blob:blob, url:URL.createObjectURL(blob),
+        text:shareTextFor(data),
+        fileName:"gurbani" + (data.ang ? "-ang-" + data.ang : "") + ".png"};
+      $("#share-preview").src = shareState.url;
+      $("#share-sheet").classList.add("open");
+    }, "image/png");
+  });
+}
+function closeShareSheet(){ $("#share-sheet").classList.remove("open"); }
+$("#reader-share").addEventListener("click", function(){ openShareSheet(readerShareData()); });
+$("#hukam-share").addEventListener("click", function(){
+  var data = hukamShareData();
+  if(!data){ showToast("Today's Hukamnama is still being received."); return; }
+  openShareSheet(data);
+});
+$("#share-close").addEventListener("click", closeShareSheet);
+$("#share-sheet").addEventListener("click", function(e){ if(e.target === this) closeShareSheet(); });
+$("#share-send").addEventListener("click", function(){
+  if(!shareState) return;
+  var file = null;
+  try{ file = new File([shareState.blob], shareState.fileName, {type:"image/png"}); }catch(err){}
+  if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+    navigator.share({files:[file], title:shareState.data.titleEn, text:shareState.text})
+      .then(function(){ closeShareSheet(); })
+      .catch(function(){});
+  } else if(navigator.share){
+    navigator.share({title:shareState.data.titleEn, text:shareState.text})
+      .then(function(){ closeShareSheet(); })
+      .catch(function(){});
+  } else {
+    saveShareImage();
+    copyShareText();
+  }
+});
+function saveShareImage(){
+  if(!shareState) return;
+  var a = document.createElement("a");
+  a.href = shareState.url;
+  a.download = shareState.fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast("Image saved. You can now send it to family and sangat.");
+}
+function copyShareText(){
+  if(!shareState) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(shareState.text)
+      .then(function(){ showToast("Gurbani text copied."); })
+      .catch(function(){ showToast("Copy did not work here. Please use Share image."); });
+  } else {
+    showToast("Copy did not work here. Please use Share image.");
+  }
+}
+$("#share-save").addEventListener("click", saveShareImage);
+$("#share-copy").addEventListener("click", copyShareText);
+
 
 /* daily Hukamnama — received fresh from Sri Darbar Sahib via BaniDB */
 var hukamData = null, hukamState = "idle", hukamFetchedDay = "";
