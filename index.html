@@ -8,13 +8,8 @@
 <title>Gurbani Web App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600&family=Baloo+Paaji+2:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{
-  font-family:"IkOnkar";font-style:normal;font-weight:400 700;font-display:swap;
-  src:url(https://fonts.gstatic.com/s/baloopaaji2/v29/i7dMIFFzbz-QHZUdV9_UGWZuUHaaHi6WZ3S_Yg.woff2) format("woff2");
-  unicode-range:U+0A74;
-}
 :root{
   color-scheme:light dark;
   --bg:#f7efdb; --bg2:#f1e3c4; --surface:#fffaf0; --surface2:#fdf3dd;
@@ -35,7 +30,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0; color:var(--ink);
-  font-family:"IkOnkar","Karla","Noto Sans Gurmukhi",system-ui,sans-serif;
+  font-family:"Karla","Noto Sans Gurmukhi",system-ui,sans-serif;
   background:
     radial-gradient(900px 480px at 50% -120px, var(--bg2), transparent 70%),
     var(--bg);
@@ -44,7 +39,7 @@ body{
 }
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
 a{color:inherit}
-.gurmukhi{font-family:"IkOnkar","Noto Serif Gurmukhi",serif}
+.gurmukhi{font-family:"Noto Serif Gurmukhi",serif}
 .wrap{max-width:880px;margin:0 auto;padding:20px 18px 8px}
 @media(min-width:720px){.wrap{padding:34px 28px 12px}}
 
@@ -69,12 +64,13 @@ a{color:inherit}
   box-shadow:var(--shadow);
 }
 .hero::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold-soft);border-radius:180px 180px 16px 16px;opacity:.55;pointer-events:none}
-.ik-onkar{font-family:"IkOnkar","Baloo Paaji 2","Noto Sans Gurmukhi",sans-serif;font-weight:600;font-size:64px;line-height:1.5;color:var(--gold);margin:0;padding-bottom:.14em;overflow:visible;height:auto}
+.ik-onkar{color:var(--gold);margin:0;line-height:0}
+.ik-onkar svg{height:74px;width:auto;aspect-ratio:1575/929;max-width:70vw;display:block;margin:0 auto}
 .hero h1{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(26px,6vw,38px);margin:4px 0 2px;color:var(--maroon)}
 @media (prefers-color-scheme:dark){.hero h1{color:var(--ink)}}
 .hero .gurmukhi-sub{font-size:19px;color:var(--gold);font-weight:600}
 .mool{margin:10px auto 0;max-width:620px}
-.mool .g-line{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:clamp(21px,5.4vw,27px);line-height:1.75;font-weight:600}
+.mool .g-line{font-family:"Noto Serif Gurmukhi",serif;font-size:clamp(21px,5.4vw,27px);line-height:1.75;font-weight:600}
 .mool .t-line{margin-top:14px;font-size:16.5px;line-height:1.65;color:var(--muted);font-style:italic}
 .mool .m-line{margin-top:10px;font-size:16.5px;line-height:1.7}
 .divider{display:flex;align-items:center;gap:12px;margin:24px auto 0;max-width:340px;color:var(--gold)}
@@ -102,8 +98,9 @@ a{color:inherit}
 .m-step p b{color:#fff3d9}
 .thieves{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .thief{border:1px solid rgba(217,185,106,.55);border-radius:999px;padding:6px 13px;font-size:14px;color:#e8d3a8}
-.thief b{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;color:#fff3d9;font-weight:600}
-.ik-logo{display:inline-block;color:var(--gold);font-family:"IkOnkar","Baloo Paaji 2","Noto Sans Gurmukhi",sans-serif;font-weight:600;font-size:40px;line-height:1.5;padding-bottom:.14em;overflow:visible;height:auto}
+.thief b{font-family:"Noto Serif Gurmukhi",serif;color:#fff3d9;font-weight:600}
+.ik-logo{display:inline-block;color:var(--gold);line-height:0}
+.ik-logo svg{height:34px;width:auto;aspect-ratio:1575/929;display:block}
 @media (prefers-color-scheme:dark){.ik-logo{color:var(--gold-soft)}}
 
 /* cards / lists */
@@ -118,7 +115,7 @@ a{color:inherit}
   transition:transform .2s ease,border-color .2s ease;display:block;text-decoration:none;
 }
 .card:hover{transform:translateY(-2px);border-color:var(--gold-soft)}
-.card .g-name{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:23px;font-weight:600;color:var(--maroon);line-height:1.4}
+.card .g-name{font-family:"Noto Serif Gurmukhi",serif;font-size:23px;font-weight:600;color:var(--maroon);line-height:1.4}
 @media (prefers-color-scheme:dark){.card .g-name{color:var(--gold-soft)}}
 .card .e-name{font-family:"Marcellus",serif;font-size:19px;margin-top:2px}
 .card .meta{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:8px}
@@ -186,7 +183,7 @@ a{color:inherit}
 }
 @media (prefers-color-scheme:dark){.back-btn{color:var(--gold)}}
 .reader-titles{min-width:0}
-.reader-titles .g{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:21px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-titles .g{font-family:"Noto Serif Gurmukhi",serif;font-size:21px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reader-titles .e{font-size:13.5px;color:var(--muted);font-weight:600}
 .reader-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .chip{
@@ -204,7 +201,7 @@ a{color:inherit}
 .reader-body{max-width:820px;margin:0 auto;padding:26px 20px calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
 .verse{margin:0 0 6px}
 .verse.new-para{margin-top:26px}
-.verse .g{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:var(--reader-size);line-height:1.85;font-weight:500}
+.verse .g{font-family:"Noto Serif Gurmukhi",serif;font-size:var(--reader-size);line-height:1.85;font-weight:500}
 .verse .t{font-size:calc(var(--reader-size) * .72);line-height:1.6;color:var(--gold);font-style:italic;margin-top:1px}
 .verse .m{font-size:calc(var(--reader-size) * .72);line-height:1.65;color:var(--muted);margin-top:1px}
 .verse.head{text-align:center;margin-top:30px}
@@ -230,25 +227,26 @@ a{color:inherit}
 .result-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;width:100%}
 .result-card:hover{border-color:var(--gold-soft)}
 .result-card .r-bani{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
-.result-card .r-g{font-family:"IkOnkar","Noto Serif Gurmukhi",serif;font-size:20px;line-height:1.7;margin-top:5px}
+.result-card .r-g{font-family:"Noto Serif Gurmukhi",serif;font-size:20px;line-height:1.7;margin-top:5px}
 .result-card .r-t{color:var(--muted);font-style:italic;font-size:15px;line-height:1.55;margin-top:3px}
 .verse.highlight{background:var(--surface2);border:1px solid var(--gold-soft);border-radius:14px;padding:12px 14px;margin-left:-14px;margin-right:-14px}
 footer{max-width:880px;margin:26px auto 0;padding:0 18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ik-onkar-symbol" viewBox="30 -903 1575 929"><g transform="matrix(1 0 0 -1 0 0)"><path fill="currentColor" d="M527 527V622H587Q622 745 703.0 800.5Q784 856 895 856Q960 856 1010.0 836.0Q1060 816 1093 777Q1134 831 1191.5 857.0Q1249 883 1321 883Q1433 883 1499.0 827.0Q1565 771 1585 678L1469 666Q1453 723 1413.0 754.0Q1373 785 1310 785Q1201 785 1139 675L1044 666Q1019 715 982.5 737.5Q946 760 888 760Q825 760 777.0 727.5Q729 695 703 622H1205V527H1165Q1156 441 1112.5 391.0Q1069 341 1005 318Q1061 292 1081.0 251.0Q1101 210 1101 175Q1101 93 1046.0 46.5Q991 0 882 0Q783 0 712.0 44.0Q641 88 603.0 181.0Q565 274 565 421Q565 479 570 527ZM511 -6Q465 -6 432.5 5.0Q400 16 382 34Q358 60 351.5 91.0Q345 122 345 158V305Q321 294 295.0 288.0Q269 282 237 282Q153 282 101.5 327.0Q50 372 50 457Q50 504 73.5 544.0Q97 584 142.5 608.0Q188 632 253 632Q303 632 337.5 620.0Q372 608 396 590Q435 561 447.0 521.5Q459 482 459 433V179Q459 129 471.5 111.0Q484 93 524 92ZM165 458Q165 420 187.0 399.5Q209 379 250 379Q282 379 305.0 386.5Q328 394 345 407V431Q345 457 338.5 479.5Q332 502 316 515Q292 536 250 536Q209 536 187.0 514.5Q165 493 165 458ZM679 414Q679 393 680 374H806Q876 374 912.5 380.0Q949 386 976 400Q1015 420 1032.0 451.0Q1049 482 1052 527H685Q682 502 680.5 475.0Q679 448 679 414ZM784 279H690Q704 206 731.5 166.5Q759 127 795.0 111.5Q831 96 870 96Q931 96 958.5 118.0Q986 140 986 183Q986 230 946 254Q931 262 913.5 267.5Q896 273 866.0 276.0Q836 279 784 279Z"/></g></symbol></defs></svg>
 
 <main class="wrap">
 
   <!-- HOME -->
   <section class="screen active" id="screen-home">
     <div class="date-line">
-      <span class="ik-logo" role="img" aria-label="Ik Onkar">ੴ</span>
+      <span class="ik-logo" role="img" aria-label="Ik Onkar"><svg aria-hidden="true" focusable="false"><use href="#ik-onkar-symbol"></use></svg></span>
       <span class="today" id="today-date"></span>
     </div>
 
     <div class="hero">
-      <div class="ik-onkar" aria-hidden="true">ੴ</div>
+      <div class="ik-onkar" role="img" aria-label="Ik Onkar"><svg aria-hidden="true" focusable="false"><use href="#ik-onkar-symbol"></use></svg></div>
       <div class="mool">
         <p class="g-line">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ<br>ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥</p>
         <p class="t-line">Ik Onkar, Sat Naam, Karta Purakh, Nirbhau, Nirvair,<br>Akaal Moorat, Ajoonee, Saibhang, Gur Prasad.</p>
@@ -358,7 +356,7 @@ footer{max-width:880px;margin:26px auto 0;padding:0 18px;text-align:center;color
   <!-- BANIS -->
   <section class="screen" id="screen-banis">
     <div class="date-line">
-      <span class="ik-logo" role="img" aria-label="Ik Onkar">ੴ</span>
+      <span class="ik-logo" role="img" aria-label="Ik Onkar"><svg aria-hidden="true" focusable="false"><use href="#ik-onkar-symbol"></use></svg></span>
       <span class="today">Full text · Gurmukhi + English</span>
     </div>
     <div class="section-head" style="margin-top:4px">
@@ -377,7 +375,7 @@ footer{max-width:880px;margin:26px auto 0;padding:0 18px;text-align:center;color
   <!-- SEARCH -->
   <section class="screen" id="screen-search">
     <div class="date-line">
-      <span class="ik-logo" role="img" aria-label="Ik Onkar">ੴ</span>
+      <span class="ik-logo" role="img" aria-label="Ik Onkar"><svg aria-hidden="true" focusable="false"><use href="#ik-onkar-symbol"></use></svg></span>
       <span class="today">Every bani in this app</span>
     </div>
     <div class="section-head" style="margin-top:4px">
