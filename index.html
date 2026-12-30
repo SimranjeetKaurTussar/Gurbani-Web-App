@@ -223,7 +223,7 @@ a{color:inherit}
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 @media (prefers-color-scheme:dark){.font-ctl button{color:var(--gold)}}
-.reader-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+.reader-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;scroll-padding-top:18px}
 .reader-body{max-width:820px;margin:0 auto;padding:18px 20px calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
 .verse{margin:0 0 6px}
 .verse.new-para{margin-top:26px}
@@ -255,7 +255,7 @@ a{color:inherit}
 .result-card .r-bani{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
 .result-card .r-g{font-family:"Noto Serif Gurmukhi",serif;font-size:20px;line-height:1.7;margin-top:5px}
 .result-card .r-t{color:var(--muted);font-style:italic;font-size:15px;line-height:1.55;margin-top:3px}
-.verse.highlight{background:var(--surface2);border:1px solid var(--gold-soft);border-radius:14px;padding:12px 14px;margin-left:-14px;margin-right:-14px}
+.verse.highlight{background:var(--surface2);border:1px solid var(--gold-soft);border-radius:14px;padding:12px 14px;margin-left:-14px;margin-right:-14px;scroll-margin-top:18px}
 /* iGranth-style search */
 .search-modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .mode-chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;
@@ -307,6 +307,8 @@ a{color:inherit}
   transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color:var(--ink);font-family:"Marcellus",serif;font-size:19px;line-height:1.6;letter-spacing:.01em}
+.credit-note{margin:32px 2px 4px;padding:14px 6px 6px 14px;border-top:1px solid var(--line);
+  border-left:2px solid var(--gold-soft);color:var(--muted);font-size:11px;line-height:1.65;text-align:left}
 </style>
 </head>
 <body>
@@ -497,6 +499,8 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
     <div class="panel">
       <p>Bowing the head means giving our own intellect to the Guru, and taking the Guru's right thinking to live by.</p>
     </div>
+
+    <p class="credit-note">Gurbani text comes from the BaniDB API by Khalis Foundation. Recitations are sourced from publicly available recordings and used for devotional, non-commercial purposes only.</p>
   </section>
 
   <footer>
@@ -550,7 +554,6 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav" aria-label="Main">
   <div class="bottom-nav-inner">
@@ -801,6 +804,20 @@ function renderAngNav(){
   nav.innerHTML = html;
   nav.className = "ang-nav" + (html ? " show" : "");
 }
+function scrollToReaderLine(idx, instant){
+  var el = readerBody.querySelector('[data-idx="' + idx + '"]');
+  if(!el) return;
+  /* Measure against the scroll area itself, whose top edge already sits
+     below the sticky header — so the highlighted line lands fully below
+     it, with a clear margin, instead of sliding underneath. */
+  var margin = 18;
+  var delta = el.getBoundingClientRect().top - readerScroll.getBoundingClientRect().top - margin;
+  var top = Math.max(0, readerScroll.scrollTop + delta);
+  if(Math.abs(top - readerScroll.scrollTop) < 4) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(readerScroll.scrollTo) readerScroll.scrollTo({top: top, behavior: (instant || reduce) ? "auto" : "smooth"});
+  else readerScroll.scrollTop = top;
+}
 function openReader(cfg, highlightIdx){
   currentReader = cfg;
   currentHighlight = (highlightIdx === null || highlightIdx === undefined) ? -1 : highlightIdx;
@@ -817,9 +834,8 @@ function openReader(cfg, highlightIdx){
   readerScroll.scrollTop = 0;
   $("#reader-progress").style.width = "0%";
   if(currentHighlight >= 0){
-    var el = readerBody.querySelector('[data-idx="' + currentHighlight + '"]');
-    if(el) setTimeout(function(){
-      readerScroll.scrollTop = Math.max(0, el.offsetTop - 150);
+    setTimeout(function(){
+      scrollToReaderLine(currentHighlight, true);
       updateHeaderForScroll();
     }, 60);
   }
@@ -1512,7 +1528,6 @@ function copyShareText(){
 $("#share-save").addEventListener("click", saveShareImage);
 $("#share-copy").addEventListener("click", copyShareText);
 
-
 /* daily Hukamnama — received fresh from Sri Darbar Sahib */
 var hukamData = null, hukamState = "idle", hukamFetchedDay = "";
 var hukamShowTranslit = true, hukamShowMeaning = true;
@@ -1533,7 +1548,7 @@ function renderHukamnama(){
   if(info.writer && info.writer.english) meta += '<span><b>' + esc(info.writer.english) + '</b></span>';
   meta += '<span><span class="gurmukhi">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ</span></span>';
   $("#hukam-meta").innerHTML = meta;
-  var html = "";
+  var html = "", verseIdx = 0;
   shabads.forEach(function(sh){
     (sh.verses || []).forEach(function(v){
       var g = v.verse && v.verse.unicode;
@@ -1541,7 +1556,7 @@ function renderHukamnama(){
       var t = v.transliteration && (v.transliteration.english || v.transliteration.en);
       var en = v.translation && v.translation.en;
       var m = en && (en.bdb || en.ssk || en.ms);
-      html += '<div class="verse"><div class="g">' + esc(g) + '</div>';
+      html += '<div class="verse" data-idx="' + (verseIdx++) + '"><div class="g">' + esc(g) + '</div>';
       if(hukamShowTranslit && t) html += '<div class="t">' + esc(t) + '</div>';
       if(hukamShowMeaning && m) html += '<div class="m">' + esc(m) + '</div>';
       html += '</div>';
