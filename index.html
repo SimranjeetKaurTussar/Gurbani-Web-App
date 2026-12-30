@@ -34,7 +34,7 @@ body{
   background:
     radial-gradient(900px 480px at 50% -120px, var(--bg2), transparent 70%),
     var(--bg);
-  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  padding-bottom:calc(78px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   -webkit-tap-highlight-color:transparent;
 }
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
@@ -85,14 +85,14 @@ a{color:inherit}
   box-shadow:var(--shadow);text-align:center;
 }
 .mission .eyebrow{color:var(--gold-soft)}
-.mission h2{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(23px,5.4vw,32px);line-height:1.35;margin:10px auto 12px;max-width:640px}
+.mission h2{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(23px,5.4vw,32px);line-height:1.35;margin:0 auto 12px;max-width:640px}
 .mission p{margin:0 auto;max-width:620px;line-height:1.75;font-size:16.5px;color:#efdcba}
 .mission .mission-lead{font-size:17.5px}
 .mission-steps{margin:26px auto 0;max-width:680px;text-align:left;display:grid;gap:0}
-.m-step{display:flex;gap:16px;padding:18px 2px;border-top:1px solid rgba(217,185,106,.35)}
+.m-step{display:flex;gap:12px;padding:16px 2px;border-top:1px solid rgba(217,185,106,.35)}
 .m-step:last-child{border-bottom:1px solid rgba(217,185,106,.35)}
-.m-num{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold-soft);color:var(--gold-soft);
-  display:flex;align-items:center;justify-content:center;font-family:"Marcellus",serif;font-size:17px;margin-top:2px}
+.m-num{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold-soft);color:var(--gold-soft);
+  display:flex;align-items:center;justify-content:center;font-family:"Marcellus",serif;font-size:14px;line-height:1;margin-top:1px}
 .m-step h3{margin:0 0 6px;font-family:"Marcellus",serif;font-weight:400;font-size:20px;color:#fff3d9;line-height:1.4}
 .m-step h3 .gurmukhi{color:var(--gold-soft);font-size:17px;margin-left:8px}
 .m-step p{margin:0;font-size:16px;line-height:1.75;color:#efdcba}
@@ -105,7 +105,10 @@ a{color:inherit}
 @media (prefers-color-scheme:dark){.ik-logo{color:var(--gold-soft)}}
 
 /* cards / lists */
-.section-head{margin:30px 2px 14px}
+.section-head{margin:26px 2px 12px}
+.group-head{font-family:"Marcellus",serif;font-weight:400;font-size:19px;margin:24px 2px 10px;color:var(--maroon)}
+@media (prefers-color-scheme:dark){.group-head{color:var(--gold-soft)}}
+.group-head .gurmukhi{color:var(--gold);font-size:17px;margin-left:6px}
 .section-head h2{font-family:"Marcellus",serif;font-weight:400;font-size:26px;margin:4px 0 0}
 .section-head h2 .gurmukhi{color:var(--gold);font-size:22px;margin-left:8px}
 .grid{display:grid;gap:14px}
@@ -139,10 +142,10 @@ a{color:inherit}
 .hukam-date{font-family:"Marcellus",serif;font-size:21px;color:var(--maroon);line-height:1.4}
 @media (prefers-color-scheme:dark){.hukam-date{color:var(--gold-soft)}}
 .hukam-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.hukam-meta span{border:1px solid var(--gold-soft);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600;color:var(--muted)}
+.hukam-meta>span{border:1px solid var(--gold-soft);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600;color:var(--muted)}
 .hukam-meta b{color:var(--ink)}
 .hukam-meta .gurmukhi{color:var(--gold);font-weight:600}
-.hukam-controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+.hukam-controls{display:flex;flex-wrap:nowrap;gap:6px;margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);align-items:center}
 .hukam-verses{margin-top:10px}
 .hukam-verses .verse{margin-bottom:18px}
 .hukam-verses .verse .g{font-size:24px}
@@ -163,23 +166,22 @@ a{color:inherit}
 /* bottom nav */
 .bottom-nav{
   position:fixed;left:0;right:0;bottom:0;z-index:40;
-  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  padding:8px 14px calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   background:linear-gradient(180deg,transparent,var(--bg) 34%);
 }
 .bottom-nav-inner{
   max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:6px;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:5px;
   box-shadow:var(--shadow);
 }
 .nav-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-height:56px;border-radius:16px;color:var(--muted);font-size:12.5px;font-weight:700;padding:6px 2px;
+  display:flex;align-items:center;justify-content:center;
+  min-height:44px;border-radius:15px;color:var(--muted);padding:6px 2px;
   transition:background .2s ease,color .2s ease;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-.nav-btn svg{width:22px;height:22px}
-.nav-btn .gurmukhi{font-size:12px;font-weight:600}
-.nav-btn.active{background:var(--maroon);color:var(--on-maroon)}
-.nav-btn.active .gurmukhi{color:var(--gold-soft)}
+.nav-btn svg{width:24px;height:24px;display:block}
+.nav-btn.active{background:var(--maroon);color:var(--gold-soft)}
 
 /* reader */
 .reader{
@@ -188,10 +190,10 @@ a{color:inherit}
 .reader.open{display:flex;animation:rise .35s ease both}
 .reader-top{
   border-bottom:1px solid var(--line);background:var(--surface);
-  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
 }
 .reader-top-inner{max-width:820px;margin:0 auto}
-.reader-title-row{display:flex;align-items:center;gap:12px}
+.reader-title-row{display:flex;align-items:center;gap:10px}
 .back-btn{
   display:inline-flex;align-items:center;justify-content:center;color:var(--maroon);
   border:1px solid var(--line);border-radius:50%;width:36px;height:36px;padding:0;min-height:36px;background:var(--surface2);flex:none;
@@ -200,22 +202,29 @@ a{color:inherit}
 .back-btn svg{width:18px;height:18px;display:block}
 @media (prefers-color-scheme:dark){.back-btn{color:var(--gold)}}
 .reader-titles{min-width:0}
-.reader-titles .g{font-family:"Noto Serif Gurmukhi",serif;font-size:21px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.reader-titles .e{font-size:13.5px;color:var(--muted);font-weight:600}
-.reader-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.chip{
-  border:1px solid var(--line);background:var(--surface2);border-radius:999px;
-  padding:8px 14px;font-weight:700;font-size:14px;min-height:40px;color:var(--muted);
+.reader-titles .g{font-family:"Noto Serif Gurmukhi",serif;font-size:18px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-titles .e{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.35}
+.reader-controls{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px;align-items:center}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface2);color:var(--muted);
+  font-weight:700;font-size:14px;line-height:1;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-.chip.on{background:var(--maroon);color:var(--on-maroon);border-color:var(--maroon)}
-.font-ctl{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn svg{width:18px;height:18px;display:block}
+.icon-btn .glyph-gu{font-family:"Noto Serif Gurmukhi",serif;font-size:16px;font-weight:700}
+.icon-btn .glyph-en{font-size:12px;font-weight:800;letter-spacing:.04em}
+.chip.on{background:var(--gold);color:#2b171f;border-color:var(--gold)}
+.font-ctl{display:flex;align-items:center;gap:6px}
 .font-ctl button{
-  width:42px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);
-  font-weight:700;color:var(--maroon);
+  width:38px;height:38px;min-height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface2);
+  font-weight:700;font-size:14px;color:var(--maroon);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 @media (prefers-color-scheme:dark){.font-ctl button{color:var(--gold)}}
 .reader-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
-.reader-body{max-width:820px;margin:0 auto;padding:26px 20px calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+.reader-body{max-width:820px;margin:0 auto;padding:18px 20px calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
 .verse{margin:0 0 6px}
 .verse.new-para{margin-top:26px}
 .verse .g{font-family:"Noto Serif Gurmukhi",serif;font-size:var(--reader-size);line-height:1.85;font-weight:500}
@@ -248,7 +257,7 @@ a{color:inherit}
 .result-card .r-t{color:var(--muted);font-style:italic;font-size:15px;line-height:1.55;margin-top:3px}
 .verse.highlight{background:var(--surface2);border:1px solid var(--gold-soft);border-radius:14px;padding:12px 14px;margin-left:-14px;margin-right:-14px}
 /* iGranth-style search */
-.search-modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.search-modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .mode-chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;
   font-weight:700;font-size:15px;min-height:46px;color:var(--muted)}
 .mode-chip .gurmukhi{font-weight:600}
@@ -260,23 +269,27 @@ a{color:inherit}
 @media (prefers-color-scheme:dark){.results-head{color:var(--gold-soft)}}
 .results-head .gurmukhi{color:var(--gold);font-size:17px;margin-left:6px}
 .result-card .r-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.result-card .r-meta span{border:1px solid var(--gold-soft);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.result-card .r-meta>span{border:1px solid var(--gold-soft);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
 .result-card .r-meta span b{color:var(--ink)}
 .result-card .r-open{margin-top:10px;font-weight:700;color:var(--maroon);font-size:14.5px}
 @media (prefers-color-scheme:dark){.result-card .r-open{color:var(--gold)}}
 .ang-card{background:linear-gradient(180deg,var(--surface),var(--surface2));border-color:var(--gold)}
 /* reader writer header + share */
 .reader-titles{flex:1}
-.reader-writer{font-size:15px;font-weight:700;color:var(--gold);line-height:1.45;margin-top:1px}
+.reader-writer{font-size:13.5px;font-weight:700;color:var(--gold);line-height:1.35}
 .reader-writer .gurmukhi{font-weight:600}
-.share-btn{display:inline-flex;align-items:center;gap:7px;flex:none;font-weight:700;color:var(--on-maroon);
-  background:var(--maroon);border:1px solid var(--maroon);border-radius:999px;padding:9px 16px;min-height:42px;font-size:15px}
-.share-btn svg{width:18px;height:18px}
-.ang-nav{display:none;flex-wrap:wrap;gap:8px;margin-top:10px}
+.share-btn{color:var(--on-maroon);background:var(--maroon);border-color:var(--maroon)}
+.ang-nav{display:none;gap:6px;margin-left:auto;min-width:0}
 .ang-nav.show{display:flex}
 .ang-nav button{border:1px solid var(--gold-soft);background:var(--surface2);border-radius:999px;
-  padding:8px 15px;font-weight:700;font-size:14px;min-height:40px;color:var(--maroon)}
+  padding:6px 11px;font-weight:700;font-size:12.5px;min-height:38px;color:var(--maroon);white-space:nowrap;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (prefers-color-scheme:dark){.ang-nav button{color:var(--gold)}}
+.reader-controls{flex-wrap:wrap}
+@media (max-width:400px){
+  .reader-controls .icon-btn,.reader-controls .font-ctl button{width:36px;height:36px;min-height:36px}
+  .ang-nav button{padding:6px 8px;font-size:12px;min-height:36px}
+}
 /* share sheet */
 .share-sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
   background:rgba(28,10,16,.62);padding:14px 14px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
@@ -319,7 +332,6 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
     </div>
 
     <div class="mission">
-      <div class="eyebrow">Our Mission · <span class="gurmukhi">ਸਾਡਾ ਸੰਦੇਸ਼</span></div>
       <h2>Why were we given this life?</h2>
       <p class="mission-lead">This human body was given to us for one purpose — <b>to meet God</b>. This is the truth we wish to share with every person, in every country, because before every name and every border, all human beings are the same.</p>
       <div class="mission-steps">
@@ -361,16 +373,10 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
       </div>
     </div>
 
-    <div class="section-head">
-      <div class="eyebrow">For this time of day</div>
-      <h2>Begin here <span class="gurmukhi">ਸ਼ੁਰੂ ਕਰੋ</span></h2>
-    </div>
+    <div class="section-head"><h2>Begin here <span class="gurmukhi">ਸ਼ੁਰੂ ਕਰੋ</span></h2></div>
     <div id="suggested-slot"></div>
 
-    <div class="section-head">
-      <div class="eyebrow">Search Gurbani · <span class="gurmukhi">ਖੋਜੋ</span></div>
-      <h2>Find a line <span class="gurmukhi">ਸ਼ਬਦ ਖੋਜੋ</span></h2>
-    </div>
+    <div class="section-head"><h2>Search Gurbani <span class="gurmukhi">ਸ਼ਬਦ ਖੋਜੋ</span></h2></div>
     <div class="search-modes" role="group" aria-label="Search type">
       <button class="mode-chip on" data-mode="first" aria-pressed="true">First letters <span class="gurmukhi">ਪਹਿਲੇ ਅੱਖਰ</span></button>
       <button class="mode-chip" data-mode="full" aria-pressed="false">Full word <span class="gurmukhi">ਪੂਰਾ ਸ਼ਬਦ</span></button>
@@ -380,43 +386,38 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input class="search-input" type="search" placeholder="First letters — e.g. ਜ ਸ ਮ or j s m" aria-label="Search Gurbani" data-results="home-search-results" data-status="home-search-status" data-mode="first" autocomplete="off">
     </div>
-    <p class="search-hint" data-search-hint>Type the <b>first letter of each word</b> of the line, like iGranth — <b>ਜ ਸ ਮ</b> or <b>j s m</b> finds <span class="gurmukhi">ਜੇ ਸਭਿ ਮਿਲਿ ਕੈ ਆਖਣ ਪਾਹਿ ॥</span> You can also type a Gurbani name, like <b>Sukhmani</b>.</p>
+    <p class="search-hint" data-search-hint>First letter of each word — <b>ਜ ਸ ਮ</b> or <b>j s m</b>.</p>
     <div class="search-examples"><span>Try:</span>
       <button class="example-chip" data-example="ਜ ਸ ਮ" data-example-mode="first"><span class="gurmukhi">ਜ ਸ ਮ</span></button>
       <button class="example-chip" data-example="g m s s h n" data-example-mode="first">g m s s h n</button>
-      <button class="example-chip" data-example="ਮਨੁ" data-example-mode="full"><span class="gurmukhi">ਮਨੁ</span> full word</button>
-      <button class="example-chip" data-example="696" data-example-mode="ang">Ang 696</button>
     </div>
     <p class="search-status" id="home-search-status"></p>
     <div class="search-results" id="home-search-results"></div>
 
-    <div class="section-head">
-      <div class="eyebrow">Every day</div>
-      <h2>Daily path <span class="gurmukhi">ਰੋਜ਼ ਦਾ ਰਾਹ</span></h2>
-    </div>
+    <div class="section-head"><h2>Daily path <span class="gurmukhi">ਰੋਜ਼ ਦਾ ਰਾਹ</span></h2></div>
     <div class="grid two">
       <button class="card" data-goto="banis">
         <div class="g-name">ਸਾਰੀ ਗੁਰਬਾਣੀ</div>
         <div class="e-name">All Gurbani</div>
-        <p class="desc">Nitnem and all the major Gurbani — Sukhmani Sahib, Asa di Vaar, Ardas and more — in full, with transliteration and English meaning.</p>
+        <p class="desc">Nitnem and major Gurbani, in full.</p>
         <div class="go">Read Gurbani →</div>
       </button>
       <button class="card" data-goto="hukamnama">
         <div class="g-name">ਹੁਕਮਨਾਮਾ</div>
         <div class="e-name">Hukamnama</div>
-        <p class="desc">The Guru's order for the day, received each morning from Sri Darbar Sahib, Amritsar — to live by.</p>
+        <p class="desc">The Guru's order for today.</p>
         <div class="go">Receive today's Hukam →</div>
       </button>
       <button class="card" data-goto="search">
         <div class="g-name">ਖੋਜ</div>
         <div class="e-name">Search Gurbani</div>
-        <p class="desc">Remember one line? Search by first letters, full word or Ang — like iGranth — and open that shabad at that very line.</p>
+        <p class="desc">By first letters, full word or Ang.</p>
         <div class="go">Search →</div>
       </button>
       <button class="card" data-open-bani="sukhmani">
         <div class="g-name">ਸੁਖਮਨੀ ਸਾਹਿਬ</div>
         <div class="e-name">Sukhmani Sahib</div>
-        <p class="desc">Guru Arjan Dev Ji's prayer of peace for the mind — in full.</p>
+        <p class="desc">Peace for the mind, in full.</p>
         <div class="go">Open Sukhmani Sahib →</div>
       </button>
     </div>
@@ -424,48 +425,31 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
 
   <!-- BANIS -->
   <section class="screen" id="screen-banis">
-    <div class="date-line">
-      <span class="ik-logo" role="img" aria-label="Ik Onkar"><svg aria-hidden="true" focusable="false"><use href="#ik-onkar-symbol"></use></svg></span>
-      <span class="today">Full text · Gurmukhi + English</span>
-    </div>
-    <div class="section-head" style="margin-top:4px">
-      <h2 style="font-size:32px">All Gurbani <span class="gurmukhi">ਸਾਰੀ ਗੁਰਬਾਣੀ</span></h2>
-      <p class="note" style="margin-top:8px">Nitnem and the major Gurbani, each in full. Tap any one to read it — large Gurmukhi text, with transliteration and English meaning you can switch on or off.</p>
-    </div>
-    <div class="section-head"><div class="eyebrow">Nitnem · Morning · <span class="gurmukhi">ਅੰਮ੍ਰਿਤ ਵੇਲਾ</span></div></div>
+    <div class="section-head" style="margin-top:4px"><h2 style="font-size:32px">All Gurbani <span class="gurmukhi">ਸਾਰੀ ਗੁਰਬਾਣੀ</span></h2></div>
+    <h3 class="group-head">Nitnem · Morning <span class="gurmukhi">ਅੰਮ੍ਰਿਤ ਵੇਲਾ</span></h3>
     <div class="grid" id="banis-morning"></div>
-    <div class="section-head"><div class="eyebrow">Nitnem · Evening &amp; Night · <span class="gurmukhi">ਸ਼ਾਮ ਅਤੇ ਰਾਤ</span></div></div>
+    <h3 class="group-head">Nitnem · Evening &amp; Night <span class="gurmukhi">ਸ਼ਾਮ ਅਤੇ ਰਾਤ</span></h3>
     <div class="grid" id="banis-evening"></div>
-    <div class="section-head"><div class="eyebrow">More Gurbani · <span class="gurmukhi">ਹੋਰ ਗੁਰਬਾਣੀ</span></div></div>
+    <h3 class="group-head">More Gurbani <span class="gurmukhi">ਹੋਰ ਗੁਰਬਾਣੀ</span></h3>
     <div class="grid" id="banis-more"></div>
-    <p class="note"><b>About the text:</b> SGPC version, sourced from BaniDB (Khalis Foundation) — the same source behind SikhiToTheMax. Gurbani must be exact, letter by letter; if you ever spot a mistake here, please tell us so it can be corrected with respect.</p>
+    <p class="note">Text: SGPC version, via BaniDB.</p>
   </section>
 
   <!-- SEARCH -->
   <section class="screen" id="screen-search">
-    <div class="date-line">
-      <span class="ik-logo" role="img" aria-label="Ik Onkar"><svg aria-hidden="true" focusable="false"><use href="#ik-onkar-symbol"></use></svg></span>
-      <span class="today">Sri Guru Granth Sahib Ji · <span class="gurmukhi">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ</span></span>
-    </div>
-    <div class="section-head" style="margin-top:4px">
-      <h2 style="font-size:32px">Search Gurbani <span class="gurmukhi">ਸ਼ਬਦ ਖੋਜੋ</span></h2>
-      <p class="note" style="margin-top:8px">Search all of Sri Guru Granth Sahib Ji, like iGranth — by first letters, by full word, or by Ang. Tap any result to open that shabad at that very line.</p>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input class="search-input" type="search" placeholder="First letters — e.g. ਜ ਸ ਮ or j s m" aria-label="Search Gurbani" data-results="search-results" data-status="search-status" data-mode="first" autocomplete="off">
     </div>
     <div class="search-modes" role="group" aria-label="Search type">
       <button class="mode-chip on" data-mode="first" aria-pressed="true">First letters <span class="gurmukhi">ਪਹਿਲੇ ਅੱਖਰ</span></button>
       <button class="mode-chip" data-mode="full" aria-pressed="false">Full word <span class="gurmukhi">ਪੂਰਾ ਸ਼ਬਦ</span></button>
       <button class="mode-chip" data-mode="ang" aria-pressed="false">Ang <span class="gurmukhi">ਅੰਗ</span></button>
     </div>
-    <div class="search-box">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input class="search-input" type="search" placeholder="First letters — e.g. ਜ ਸ ਮ or j s m" aria-label="Search Gurbani" data-results="search-results" data-status="search-status" data-mode="first" autocomplete="off">
-    </div>
-    <p class="search-hint" data-search-hint>Type the <b>first letter of each word</b> of the line, like iGranth — <b>ਜ ਸ ਮ</b> or <b>j s m</b> finds <span class="gurmukhi">ਜੇ ਸਭਿ ਮਿਲਿ ਕੈ ਆਖਣ ਪਾਹਿ ॥</span> You can also type a Gurbani name, like <b>Sukhmani</b>.</p>
+    <p class="search-hint" data-search-hint>First letter of each word — <b>ਜ ਸ ਮ</b> or <b>j s m</b>.</p>
     <div class="search-examples"><span>Try:</span>
       <button class="example-chip" data-example="ਜ ਸ ਮ" data-example-mode="first"><span class="gurmukhi">ਜ ਸ ਮ</span></button>
       <button class="example-chip" data-example="g m s s h n" data-example-mode="first">g m s s h n</button>
-      <button class="example-chip" data-example="ਮਨੁ" data-example-mode="full"><span class="gurmukhi">ਮਨੁ</span> full word</button>
-      <button class="example-chip" data-example="696" data-example-mode="ang">Ang 696</button>
     </div>
     <p class="search-status" id="search-status"></p>
     <div class="search-results" id="search-results"></div>
@@ -473,14 +457,7 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
 
   <!-- HUKAMNAMA -->
   <section class="screen" id="screen-hukamnama">
-    <div class="date-line">
-      <span class="eyebrow">Sri Darbar Sahib, Amritsar</span>
-      <span class="today" id="hukam-date"></span>
-    </div>
-    <div class="section-head" style="margin-top:4px">
-      <h2 style="font-size:32px">Hukamnama <span class="gurmukhi">ਹੁਕਮਨਾਮਾ</span></h2>
-      <p class="note" style="margin-top:8px">The Guru's order for today.</p>
-    </div>
+    <div class="section-head" style="margin-top:4px"><h2 style="font-size:32px">Hukamnama <span class="gurmukhi">ਹੁਕਮਨਾਮਾ</span></h2></div>
 
     <div class="panel hukam-panel" id="hukam-panel" aria-live="polite">
       <div class="hukam-status" id="hukam-status">
@@ -491,30 +468,23 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
         <div class="hukam-date" id="hukam-date-line"></div>
         <div class="hukam-meta" id="hukam-meta"></div>
         <div class="hukam-controls">
-          <button class="chip on" id="hukam-chip-translit" aria-pressed="true">Transliteration</button>
-          <button class="chip on" id="hukam-chip-meaning" aria-pressed="true">English meaning</button>
-          <button class="share-btn" id="hukam-share" aria-label="Send today's Hukamnama as an image">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
-            Share
+          <button class="chip icon-btn on" id="hukam-chip-translit" aria-pressed="true" aria-label="Transliteration" title="Transliteration"><span class="glyph-gu" aria-hidden="true">ਅ</span><span aria-hidden="true">a</span></button>
+          <button class="chip icon-btn on" id="hukam-chip-meaning" aria-pressed="true" aria-label="English meaning" title="English meaning"><span class="glyph-en" aria-hidden="true">EN</span></button>
+          <button class="share-btn icon-btn" id="hukam-share" aria-label="Send today's Hukamnama as an image" title="Share">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
           </button>
         </div>
         <div class="hukam-verses" id="hukam-verses"></div>
-        <p class="hukam-source">Daily Hukamnama from Sri Darbar Sahib, Amritsar · <span class="gurmukhi">ਸ੍ਰੀ ਦਰਬਾਰ ਸਾਹਿਬ, ਅੰਮ੍ਰਿਤਸਰ</span> · text via BaniDB (Khalis Foundation). It is received fresh here every morning.</p>
+        <p class="hukam-source">Sri Darbar Sahib, Amritsar · <span class="gurmukhi">ਸ੍ਰੀ ਦਰਬਾਰ ਸਾਹਿਬ, ਅੰਮ੍ਰਿਤਸਰ</span> · via BaniDB</p>
       </div>
     </div>
 
-    <div class="section-head">
-      <div class="eyebrow">The Guru's order</div>
-      <h2>What is the Hukamnama? <span class="gurmukhi">ਹੁਕਮਨਾਮਾ</span></h2>
-    </div>
+    <div class="section-head"><h2>What is the Hukamnama?</h2></div>
     <div class="panel">
-      <p><b>Hukamnama means the Guru's order.</b> Every morning, in Amrit Vela, Sri Guru Granth Sahib Ji is opened at Sri Darbar Sahib, Amritsar, and the first shabad on the page is read aloud to the sangat. Receiving the Hukamnama every morning means <b>the Guru's order for the day has come to us — and our duty is to live that day by it.</b></p>
+      <p><b>The Guru's order for the day</b> — received each morning from Sri Darbar Sahib, to live that day by.</p>
     </div>
 
-    <div class="section-head">
-      <div class="eyebrow">With respect</div>
-      <h2>Receiving the Hukam <span class="gurmukhi">ਹੁਕਮ ਲੈਣਾ</span></h2>
-    </div>
+    <div class="section-head"><h2>Receiving the Hukam <span class="gurmukhi">ਹੁਕਮ ਲੈਣਾ</span></h2></div>
     <div class="panel">
       <ol class="steps">
         <li><b>Cover your head</b> and sit calmly, wherever you are in the world.</li>
@@ -524,13 +494,9 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
       </ol>
     </div>
 
-    <div class="section-head">
-      <div class="eyebrow">With respect</div>
-      <h2>Matha Tekna <span class="gurmukhi">ਮੱਥਾ ਟੇਕਣਾ</span></h2>
-    </div>
+    <div class="section-head"><h2>Matha Tekna <span class="gurmukhi">ਮੱਥਾ ਟੇਕਣਾ</span></h2></div>
     <div class="panel">
-      <p>Bowing the head before the Guru — <b>Matha Tekna</b> — means giving our own thinking and our own intellect to the Guru, and taking from the Guru the right thinking, the right understanding and the right thoughts — and then walking on them.</p>
-      <p>We do not bow only with the body. We bow with the mind: <i>my thinking is Yours now; give me Yours to live by.</i></p>
+      <p>Bowing the head means giving our own intellect to the Guru, and taking the Guru's right thinking to live by.</p>
     </div>
   </section>
 
@@ -552,18 +518,17 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
         </div>
       </div>
       <div class="reader-controls">
-        <button class="chip on" id="chip-translit" aria-pressed="true">Transliteration</button>
-        <button class="chip on" id="chip-meaning" aria-pressed="true">English meaning</button>
-        <button class="share-btn" id="reader-share" aria-label="Send this Gurbani as an image">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
-          Share
+        <button class="chip icon-btn on" id="chip-translit" aria-pressed="true" aria-label="Transliteration" title="Transliteration"><span class="glyph-gu" aria-hidden="true">ਅ</span><span aria-hidden="true">a</span></button>
+        <button class="chip icon-btn on" id="chip-meaning" aria-pressed="true" aria-label="English meaning" title="English meaning"><span class="glyph-en" aria-hidden="true">EN</span></button>
+        <button class="share-btn icon-btn" id="reader-share" aria-label="Send this Gurbani as an image" title="Share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
         </button>
         <div class="font-ctl" aria-label="Text size">
-          <button id="font-down" aria-label="Smaller text">A−</button>
-          <button id="font-up" aria-label="Larger text">A+</button>
+          <button id="font-down" aria-label="Smaller text" title="Smaller text">A−</button>
+          <button id="font-up" aria-label="Larger text" title="Larger text">A+</button>
         </div>
+        <div class="ang-nav" id="ang-nav"></div>
       </div>
-      <div class="ang-nav" id="ang-nav"></div>
     </div>
   </div>
   <div class="progress-track"><div class="progress-fill" id="reader-progress"></div></div>
@@ -576,7 +541,6 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
 <div class="share-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-label="Share this Gurbani">
   <div class="share-card">
     <h3>Share this Gurbani <span class="gurmukhi" style="color:var(--gold)">ਸਾਂਝਾ ਕਰੋ</span></h3>
-    <p>This image of the page you are reading is ready to send to family and sangat.</p>
     <img id="share-preview" alt="Image of the Gurbani page you are sharing">
     <div class="share-actions">
       <button class="btn" id="share-send">Share image</button>
@@ -591,21 +555,17 @@ footer{max-width:880px;margin:34px auto 0;padding:0 18px;text-align:center;color
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav" aria-label="Main">
   <div class="bottom-nav-inner">
-    <button class="nav-btn active" data-goto="home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
-      Home <span class="gurmukhi">ਘਰ</span>
+    <button class="nav-btn active" data-goto="home" aria-label="Home" title="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
     </button>
-    <button class="nav-btn" data-goto="banis">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.2-2.2-7-2v14c2.8-.2 5.2.4 7 2 1.8-1.6 4.2-2.2 7-2V4c-2.8-.2-5.2.4-7 2Z"/><path d="M12 6v14"/></svg>
-      Gurbani <span class="gurmukhi">ਗੁਰਬਾਣੀ</span>
+    <button class="nav-btn" data-goto="banis" aria-label="Gurbani" title="Gurbani">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-1.8-1.6-4.2-2.2-7-2v14c2.8-.2 5.2.4 7 2 1.8-1.6 4.2-2.2 7-2V4c-2.8-.2-5.2.4-7 2Z"/><path d="M12 6v14"/></svg>
     </button>
-    <button class="nav-btn" data-goto="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      Search <span class="gurmukhi">ਖੋਜ</span>
+    <button class="nav-btn" data-goto="search" aria-label="Search" title="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     </button>
-    <button class="nav-btn" data-goto="hukamnama">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="4"/><path d="M12 5V3M4.9 8.9 3.5 7.5M19.1 8.9l1.4-1.4M3 20h18M6 23h12"/></svg>
-      Hukamnama <span class="gurmukhi">ਹੁਕਮਨਾਮਾ</span>
+    <button class="nav-btn" data-goto="hukamnama" aria-label="Hukamnama" title="Hukamnama">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="4"/><path d="M12 5V3M4.9 8.9 3.5 7.5M19.1 8.9l1.4-1.4M3 20h18M6 23h12"/></svg>
     </button>
   </div>
 </nav>
@@ -622,7 +582,6 @@ function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")
 var now = new Date();
 var dateStr = now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 $("#today-date").textContent = dateStr;
-$("#hukam-date").textContent = dateStr;
 
 /* navigation */
 function gotoScreen(name){
@@ -834,10 +793,12 @@ function renderAngNav(){
   var html = "";
   currentReader.ang = parseInt(currentReader.ang, 10) || null;
   if(currentReader.kind === "ang" && currentReader.ang){
-    if(currentReader.ang > 1) html += '<button data-open-ang="' + (currentReader.ang - 1) + '">← Ang ' + (currentReader.ang - 1) + '</button>';
-    if(currentReader.ang < 1430) html += '<button data-open-ang="' + (currentReader.ang + 1) + '">Ang ' + (currentReader.ang + 1) + ' →</button>';
-  } else if(currentReader.ang){
-    html += '<button data-open-ang="' + currentReader.ang + '">Open full Ang ' + currentReader.ang + ' · <span class="gurmukhi">ਪੂਰਾ ਅੰਗ</span></button>';
+    if(currentReader.ang > 1) html += '<button data-open-ang="' + (currentReader.ang - 1) + '" aria-label="Previous Ang ' + (currentReader.ang - 1) + '" title="Previous Ang">← ' + (currentReader.ang - 1) + '</button>';
+    if(currentReader.ang < 1430) html += '<button data-open-ang="' + (currentReader.ang + 1) + '" aria-label="Next Ang ' + (currentReader.ang + 1) + '" title="Next Ang">' + (currentReader.ang + 1) + ' →</button>';
+  } else if(currentReader.ang && currentReader.kind === "error"){
+    html += '<button data-open-ang="' + currentReader.ang + '" aria-label="Try Ang ' + currentReader.ang + ' again" title="Try again">↻ Retry</button>';
+  } else if(currentReader.ang && currentReader.kind !== "loading"){
+    html += '<button data-open-ang="' + currentReader.ang + '" aria-label="Open full Ang ' + currentReader.ang + '" title="Open full Ang ' + currentReader.ang + '">Full Ang ' + currentReader.ang + '</button>';
   }
   nav.innerHTML = html;
   nav.className = "ang-nav" + (html ? " show" : "");
@@ -1088,9 +1049,17 @@ function apiSearch(q, mode){
     });
 }
 var SEARCH_HINTS = {
-  first:'Type the <b>first letter of each word</b> of the line, like iGranth — <b>ਜ ਸ ਮ</b> or <b>j s m</b> finds <span class="gurmukhi">ਜੇ ਸਭਿ ਮਿਲਿ ਕੈ ਆਖਣ ਪਾਹਿ ॥</span> You can also type a Gurbani name, like <b>Sukhmani</b>.',
-  full:'Type a <b>full word</b> in Gurmukhi or English — <b>ਮਨੁ</b> or <b>mann jeetai</b>. Tap a line to open that shabad at that very line.',
-  ang:'Type an <b>Ang number</b> of Sri Guru Granth Sahib Ji — <b>1</b> to <b>1430</b>, like <b>696</b> — to open that Ang.'
+  first:'First letter of each word — <b>ਜ ਸ ਮ</b> or <b>j s m</b>.',
+  full:'A full word — <b>ਮਨੁ</b> or <b>mann jeetai</b>.',
+  ang:'Ang number, <b>1</b> to <b>1430</b> — e.g. <b>696</b>.'
+};
+var SEARCH_EXAMPLES = {
+  first:'<button class="example-chip" data-example="ਜ ਸ ਮ" data-example-mode="first"><span class="gurmukhi">ਜ ਸ ਮ</span></button>'
+      + '<button class="example-chip" data-example="g m s s h n" data-example-mode="first">g m s s h n</button>',
+  full:'<button class="example-chip" data-example="ਮਨੁ" data-example-mode="full"><span class="gurmukhi">ਮਨੁ</span></button>'
+      + '<button class="example-chip" data-example="mann jeetai" data-example-mode="full">mann jeetai</button>',
+  ang:'<button class="example-chip" data-example="696" data-example-mode="ang">Ang 696</button>'
+      + '<button class="example-chip" data-example="1" data-example-mode="ang">Ang 1</button>'
 };
 var SEARCH_PLACEHOLDERS = {
   first:"First letters — e.g. ਜ ਸ ਮ or j s m",
@@ -1109,6 +1078,8 @@ function setSearchMode(input, mode){
   });
   var hint = section.querySelector("[data-search-hint]");
   if(hint) hint.innerHTML = SEARCH_HINTS[mode];
+  var examples = section.querySelector(".search-examples");
+  if(examples) examples.innerHTML = "<span>Try:</span>" + SEARCH_EXAMPLES[mode];
 }
 function nameMatches(q){
   var fq = foldEn(q), gq = foldGu(q);
